@@ -16,7 +16,7 @@ import {
 // KONSTANTA & KUNCI PENYIMPANAN PERSISTEN (localStorage)
 // ============================================================================
 const STORAGE_KEYS = {
-  KK: 'megantoro_kk_v1',
+  KK: 'megantoro_kk_v2',
   KK_REQUESTS: 'megantoro_kk_requests_v1',
   SURAT: 'megantoro_surat_v1',
   JIMPITAN: 'megantoro_jimpitan_v1',
@@ -47,6 +47,67 @@ const EMERGENCY_CONTACTS = [
   { name: 'Keamanan / Hansip RT', role: 'Respon Cepat Lingkungan', wa: '6281234567891' },
   { name: 'Polsek Kebonagung', role: 'Layanan Kepolisian Demak', wa: '6281234567892' },
   { name: 'Puskesmas Kebonagung', role: 'Ambulans & Medis Darurat', wa: '6281234567893' }
+];
+
+const DEFAULT_KK_LIST = [
+  { id: 'kk-1', noKK: '3321141008040001', headName: 'Bpk. Anto', address: 'Blok / No. 1', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-2', noKK: '3321142411040001', headName: 'Bpk. Yoga', address: 'Blok / No. 2', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-3', noKK: '3321142805071310', headName: 'Bpk. Alhadi', address: 'Blok / No. 3', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-4', noKK: '3321142812050005', headName: 'Bpk. Kapri', address: 'Blok / No. 4', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-5', noKK: '3321142812050005', headName: 'Bpk. Sasmito', address: 'Blok / No. 5', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-6', noKK: '3321142805071306', headName: 'Ibu Surati', address: 'Blok / No. 6', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-7', noKK: '3321142805071305', headName: 'Bpk. Baidi', address: 'Blok / No. 7', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-8', noKK: '3321140707090001', headName: 'Bpk. Wahid LB', address: 'Blok / No. 8', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-9', noKK: '3321142805071309', headName: 'Bpk. Suprapto', address: 'Blok / No. 9', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-10', noKK: '3321142805071308', headName: 'Bpk. Jasmani', address: 'Blok / No. 10', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-11', noKK: '3321142210040001', headName: 'Bpk. Yusman', address: 'Blok / No. 11', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-12', noKK: '3321142210040001', headName: 'Bpk. Syakir', address: 'Blok / No. 12', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-13', noKK: '3321142410840002', headName: 'Bpk. H. Mulhid', address: 'Blok / No. 13', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-14', noKK: '3321141005170002', headName: 'Bpk. Syaeful', address: 'Blok / No. 14', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-15', noKK: '3321141602070003', headName: 'Bpk. Abdul Azis', address: 'Blok / No. 15', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-16', noKK: '3321140301060005', headName: 'Bpk. Siswoyo', address: 'Blok / No. 16', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-17', noKK: '3321140301060005', headName: "Bpk. Dya'ul", address: 'Blok / No. 17', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-18', noKK: '3321140906070001', headName: 'Bpk. Nur Ikhsan', address: 'Blok / No. 18', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-19', noKK: '3321140906070001', headName: 'Bpk. Adit', address: 'Blok / No. 19', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-20', noKK: '3321142205130006', headName: 'Bpk. Sunoto', address: 'Blok / No. 20', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-21', noKK: '3321142712050002', headName: 'Bpk Swarso', address: 'Blok / No. 21', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-22', noKK: '3321142712050002', headName: 'Bpk. Ulinuha', address: 'Blok / No. 22', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-23', noKK: '3321142403040002', headName: 'Bpk. Mahfudhon', address: 'Blok / No. 23', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-24', noKK: '3321142812050005', headName: 'Bpk. Ardi', address: 'Blok / No. 24', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-25', noKK: '3321142812050005', headName: 'Bpk. Rudi', address: 'Blok / No. 25', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-26', noKK: '3321142812050005', headName: 'Bpk. Suyatno', address: 'Blok / No. 26', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-27', noKK: '3321142812050005', headName: 'Bpk. Hadiprayitno', address: 'Blok / No. 27', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-28', noKK: '3321142812050005', headName: 'Bpk. Farkhan', address: 'Blok / No. 28', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-29', noKK: '3321142812050005', headName: 'Bpk. Supriyono', address: 'Blok / No. 29', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-30', noKK: '3321142812050005', headName: 'Bpk. Nasirun', address: 'Blok / No. 30', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-31', noKK: '3321142812050005', headName: 'Bpk. Kaeroni', address: 'Blok / No. 31', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-32', noKK: '3321142812050005', headName: 'Bpk. Edi', address: 'Blok / No. 32', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-33', noKK: '3321142812050005', headName: 'Bpk. Ali Murtadho', address: 'Blok / No. 33', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-34', noKK: '3321142812050005', headName: 'Bpk. Surohadi', address: 'Blok / No. 34', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-35', noKK: '3321142812050005', headName: 'Bpk. Hartono', address: 'Blok / No. 35', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-36', noKK: '3321142812050005', headName: 'Bpk. Abdul Mukhid', address: 'Blok / No. 36', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-37', noKK: '3321142812050005', headName: 'Bpk. Sarno', address: 'Blok / No. 37', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-38', noKK: '3321142812050005', headName: 'Bpk. Joko Susilo', address: 'Blok / No. 38', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-39', noKK: '3321142812050005', headName: 'Ibu. Narsih', address: 'Blok / No. 39', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-40', noKK: '3321142812050005', headName: 'Bpk. Sapto', address: 'Blok / No. 40', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-41', noKK: '3321142812050005', headName: 'Bpk. Sadiman', address: 'Blok / No. 41', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-42', noKK: '3321142812050005', headName: 'Bpk. Didik Stiyawan', address: 'Blok / No. 42', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-43', noKK: '3321142812050005', headName: 'Bpk. Slamet', address: 'Blok / No. 44', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-44', noKK: '3321142812050005', headName: 'Bpk. Warjo', address: 'Blok / No. 45', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-45', noKK: '3321142812050005', headName: 'Bpk. Ali Mahmudi', address: 'Blok / No. 47', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-46', noKK: '3321142812050005', headName: 'Bpk Rifai', address: 'Blok / No. 48', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-47', noKK: '3321142812050005', headName: 'Hj. Lismuati', address: 'Blok / No. 49', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-48', noKK: '3321142812050005', headName: 'H. Rohadi', address: 'Blok / No. 50', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-49', noKK: '3321142812050005', headName: 'Bpk. Sofyan', address: 'Blok / No. 51', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-50', noKK: '3321142812050005', headName: 'Bpk. Sulkhan', address: 'Blok / No. 52', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-51', noKK: '3321142812050005', headName: 'Bpk Luki', address: 'Blok / No. 53', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-52', noKK: '3321142812050005', headName: 'Bpk. Ridwan', address: 'Blok / No. 54', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-53', noKK: '3321142812050005', headName: 'Bpk. Fandi', address: 'Blok / No. 55', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-54', noKK: '3321142812050005', headName: 'Bpk. Taslim', address: 'Blok / No. 56', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-55', noKK: '3321142812050005', headName: 'Bpk. Rokim', address: 'Blok / No. 57', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-56', noKK: '3321142812050005', headName: 'Bpk Suprapto', address: 'Blok / No. 58', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-57', noKK: '3321142812050005', headName: 'Bpk. Ali Makabul', address: 'Blok / No. 59', wa: '', status: 'Tetap', members: [] },
+  { id: 'kk-58', noKK: '3321142812050005', headName: 'Bpk. Bagus', address: 'Blok / No. 60', wa: '', status: 'Tetap', members: [] }
 ];
 
 const formatIDR = (num) =>
@@ -83,9 +144,6 @@ const writeStorage = (key, value) => {
   }
 };
 
-// ============================================================================
-// KONEKTOR GOOGLE APPS SCRIPT / GOOGLE SHEETS (OFFLINE-FIRST)
-// ============================================================================
 const fetchFromSheets = async () => {
   if (!GAS_WEB_APP_URL) return null;
   const res = await fetch(`${GAS_WEB_APP_URL}?action=getAll`, { method: 'GET' });
@@ -106,31 +164,10 @@ const postToSheets = async (body) => {
   return true;
 };
 
-// ============================================================================
-// DATA AWAL MINIMAL (TANPA NAMA FIKTIF WARGA - SIAP INPUT 60 KK RIIL)
-// ============================================================================
 const DEFAULT_PENGURUS = [
-  {
-    id: 'pg-1',
-    name: 'Ketua RT 01 (Belum Diisi)',
-    role: 'Ketua RT 01 RW 02',
-    wa: '6281200000001',
-    photo: ''
-  },
-  {
-    id: 'pg-2',
-    name: 'Sekretaris RT (Belum Diisi)',
-    role: 'Sekretaris & Administrasi',
-    wa: '6281200000002',
-    photo: ''
-  },
-  {
-    id: 'pg-3',
-    name: 'Bendahara RT (Belum Diisi)',
-    role: 'Bendahara Kas & Jimpitan',
-    wa: '6281200000003',
-    photo: ''
-  }
+  { id: 'pg-1', name: 'Ketua RT 01 (Belum Diisi)', role: 'Ketua RT 01 RW 02', wa: '6281200000001', photo: '' },
+  { id: 'pg-2', name: 'Sekretaris RT (Belum Diisi)', role: 'Sekretaris & Administrasi', wa: '6281200000002', photo: '' },
+  { id: 'pg-3', name: 'Bendahara RT (Belum Diisi)', role: 'Bendahara Kas & Jimpitan', wa: '6281200000003', photo: '' }
 ];
 
 const DEFAULT_RONDA_SCHEDULE = [
@@ -155,13 +192,10 @@ const DEFAULT_ANNOUNCEMENTS = [
     id: 'ann-1',
     title: 'Aktivasi Sistem MEGANTORO SMART',
     date: 'Desember 2026',
-    content: 'Silakan Admin melengkapi data 60 Kepala Keluarga, jadwal ronda, dan gerai M-Food warga RT 01 RW 02.'
+    content: 'Data 58 KK warga RT 01 RW 02 telah dimuat. Silakan Admin melengkapi nomor WA dan anggota keluarga.'
   }
 ];
 
-// ============================================================================
-// KOMPONEN UTAMA APLIKASI
-// ============================================================================
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [splashProgress, setSplashProgress] = useState(0);
@@ -179,7 +213,6 @@ export default function App() {
     }
   };
 
-  // Memutar murni nada pembuka /welcome.mp3 otomatis (tanpa suara orang/TTS)
   const playWelcomeAudio = (forceReplay = false) => {
     try {
       if (typeof window === 'undefined') return;
@@ -193,12 +226,8 @@ export default function App() {
       const playPromise = audio.play();
       if (playPromise && typeof playPromise.then === 'function') {
         playPromise
-          .then(() => {
-            audioStartedRef.current = true;
-          })
-          .catch(() => {
-            // Menunggu sentuhan pertama pengguna jika autoplay diblokir browser HP
-          });
+          .then(() => { audioStartedRef.current = true; })
+          .catch(() => {});
       } else {
         audioStartedRef.current = true;
       }
@@ -243,7 +272,11 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const [kkList, setKkList] = useState(() => readStorage(STORAGE_KEYS.KK, []));
+  const [kkList, setKkList] = useState(() => {
+    const saved = readStorage(STORAGE_KEYS.KK, null);
+    if (Array.isArray(saved) && saved.length > 0) return saved;
+    return DEFAULT_KK_LIST;
+  });
   const [kkRequests, setKkRequests] = useState(() => readStorage(STORAGE_KEYS.KK_REQUESTS, []));
   const [suratList, setSuratList] = useState(() => readStorage(STORAGE_KEYS.SURAT, []));
   const [jimpitanMap, setJimpitanMap] = useState(() => readStorage(STORAGE_KEYS.JIMPITAN, {}));
@@ -353,9 +386,7 @@ export default function App() {
     audioStartedRef.current = false;
     playWelcomeAudio(false);
 
-    const handleFirstGesture = () => {
-      playWelcomeAudio(false);
-    };
+    const handleFirstGesture = () => playWelcomeAudio(false);
     window.addEventListener('pointerdown', handleFirstGesture, { once: true });
     window.addEventListener('touchstart', handleFirstGesture, { once: true });
 
@@ -400,12 +431,8 @@ export default function App() {
   }, []);
 
   const kasSummary = useMemo(() => {
-    const income = kasList
-      .filter((k) => k.type === 'income')
-      .reduce((acc, k) => acc + Number(k.amount || 0), 0);
-    const expense = kasList
-      .filter((k) => k.type === 'expense')
-      .reduce((acc, k) => acc + Number(k.amount || 0), 0);
+    const income = kasList.filter((k) => k.type === 'income').reduce((acc, k) => acc + Number(k.amount || 0), 0);
+    const expense = kasList.filter((k) => k.type === 'expense').reduce((acc, k) => acc + Number(k.amount || 0), 0);
     return { income, expense, balance: income - expense };
   }, [kasList]);
 
@@ -419,26 +446,16 @@ export default function App() {
       const weeks = monthData[kk.id] || [false, false, false, false];
       const paidWeeks = weeks.filter(Boolean).length;
       totalCollected += paidWeeks * JIMPITAN_WEEKLY_AMOUNT;
-      if (paidWeeks === 4) {
-        paidFullCount += 1;
-      } else {
-        unpaidList.push({ ...kk, paidWeeks, shortfall: (4 - paidWeeks) * JIMPITAN_WEEKLY_AMOUNT });
-      }
+      if (paidWeeks === 4) paidFullCount += 1;
+      else unpaidList.push({ ...kk, paidWeeks, shortfall: (4 - paidWeeks) * JIMPITAN_WEEKLY_AMOUNT });
     });
 
     const targetTotal = kkList.length * 4 * JIMPITAN_WEEKLY_AMOUNT;
     return { totalCollected, targetTotal, paidFullCount, unpaidList };
   }, [jimpitanMap, currentMonthKey, kkList]);
 
-  const activeSuratCount = useMemo(
-    () => suratList.filter((s) => s.status === 'Menunggu Verifikasi').length,
-    [suratList]
-  );
-
-  const openAduanCount = useMemo(
-    () => aduanList.filter((a) => a.status !== 'Selesai').length,
-    [aduanList]
-  );
+  const activeSuratCount = useMemo(() => suratList.filter((s) => s.status === 'Menunggu Verifikasi').length, [suratList]);
+  const openAduanCount = useMemo(() => aduanList.filter((a) => a.status !== 'Selesai').length, [aduanList]);
 
   const todayRonda = useMemo(() => {
     const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
@@ -448,10 +465,7 @@ export default function App() {
 
   const handleAdminLogin = (e) => {
     e.preventDefault();
-    if (
-      loginEmail.trim().toLowerCase() === ADMIN_CREDENTIALS.email &&
-      loginPassword === ADMIN_CREDENTIALS.password
-    ) {
+    if (loginEmail.trim().toLowerCase() === ADMIN_CREDENTIALS.email && loginPassword === ADMIN_CREDENTIALS.password) {
       setIsAdmin(true);
       setShowLoginModal(false);
       setLoginEmail('');
@@ -528,9 +542,7 @@ export default function App() {
                 src="/Logo.jpg"
                 alt="Logo Kampung Megantoro Digital Smart"
                 className="w-full h-full object-cover rounded-2xl"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
+                onError={(e) => { e.currentTarget.style.display = 'none'; }}
               />
             </div>
 
@@ -546,10 +558,7 @@ export default function App() {
 
           <div className="w-full max-w-xs space-y-2">
             <div className="w-full h-1.5 rounded-full bg-white/20 overflow-hidden">
-              <div
-                className="h-full rounded-full bg-[#CFA07A] transition-[width] duration-100 ease-linear"
-                style={{ width: `${splashProgress}%` }}
-              />
+              <div className="h-full rounded-full bg-[#CFA07A] transition-[width] duration-100 ease-linear" style={{ width: `${splashProgress}%` }} />
             </div>
             <p className="text-[11px] text-center text-white/75">
               Memuat sistem warga... {Math.max(1, Math.ceil((100 - splashProgress) / 10))}d
@@ -574,18 +583,10 @@ export default function App() {
           0%, 100% { transform: scale(0.96); box-shadow: 0 14px 36px rgba(0,0,0,0.28); }
           50% { transform: scale(1.04); box-shadow: 0 22px 54px rgba(207,160,122,0.45); }
         }
-        .ms-logo-pulse {
-          animation: logoBootPulse 2.4s ease-in-out infinite;
-        }
-        .ms-page-enter {
-          animation: fadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .ms-card-hover {
-          transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .ms-card-hover:active {
-          transform: scale(0.97);
-        }
+        .ms-logo-pulse { animation: logoBootPulse 2.4s ease-in-out infinite; }
+        .ms-page-enter { animation: fadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+        .ms-card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .ms-card-hover:active { transform: scale(0.97); }
       `}</style>
 
       <div className="max-w-7xl mx-auto lg:flex lg:gap-6 lg:px-6 lg:pt-6">
@@ -628,9 +629,7 @@ export default function App() {
                   key={item.id}
                   onClick={() => navigateTab(item.id)}
                   className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-medium transition-all ${
-                    active
-                      ? 'bg-[#CFA07A] text-white shadow-sm'
-                      : 'text-[#2D2926] hover:bg-white/70'
+                    active ? 'bg-[#CFA07A] text-white shadow-sm' : 'text-[#2D2926] hover:bg-white/70'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
@@ -650,16 +649,12 @@ export default function App() {
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <h1 className="font-bold text-base sm:text-lg tracking-tight truncate">
-                      MEGANTORO SMART
-                    </h1>
+                    <h1 className="font-bold text-base sm:text-lg tracking-tight truncate">MEGANTORO SMART</h1>
                     <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/20 font-medium shrink-0">
                       {isAdmin ? 'ADMIN' : 'WARGA'}
                     </span>
                   </div>
-                  <p className="text-xs text-white/85 truncate">
-                    RT 01 RW 02 • Desa Mijen, Kebonagung, Demak
-                  </p>
+                  <p className="text-xs text-white/85 truncate">RT 01 RW 02 • Desa Mijen, Kebonagung, Demak</p>
                 </div>
               </div>
 
@@ -670,15 +665,9 @@ export default function App() {
                   className="px-2.5 h-10 rounded-2xl bg-white/20 hover:bg-white/30 text-[11px] font-semibold flex items-center gap-1 transition"
                 >
                   <span className={`w-2 h-2 rounded-full ${
-                    syncStatus === 'syncing'
-                      ? 'bg-amber-300 animate-pulse'
-                      : syncStatus === 'error'
-                      ? 'bg-rose-300'
-                      : 'bg-emerald-200'
+                    syncStatus === 'syncing' ? 'bg-amber-300 animate-pulse' : syncStatus === 'error' ? 'bg-rose-300' : 'bg-emerald-200'
                   }`} />
-                  <span className="hidden sm:inline">
-                    {syncStatus === 'syncing' ? 'Sync...' : 'Sheets'}
-                  </span>
+                  <span className="hidden sm:inline">{syncStatus === 'syncing' ? 'Sync...' : 'Sheets'}</span>
                 </button>
 
                 {isAdmin && (
@@ -756,9 +745,7 @@ export default function App() {
                   </div>
                   <div className="min-w-0">
                     <p className="text-[11px] text-[#7A726D]">KK Terdaftar (Kapasitas {MAX_KK})</p>
-                    <p className="font-bold text-sm truncate">
-                      {kkList.length} / {MAX_KK} KK
-                    </p>
+                    <p className="font-bold text-sm truncate">{kkList.length} / {MAX_KK} KK</p>
                     <p className="text-[10px] text-[#C6936B] font-medium truncate">
                       E-Surat Menunggu: {activeSuratCount}
                     </p>
@@ -779,10 +766,6 @@ export default function App() {
                 isAdmin={isAdmin}
                 notify={notify}
                 todayRonda={todayRonda}
-                kasSummary={kasSummary}
-                jimpitanSummary={jimpitanSummary}
-                activeSuratCount={activeSuratCount}
-                openAduanCount={openAduanCount}
                 quickMenuRow1={quickMenuRow1}
                 quickMenuRow2={quickMenuRow2}
                 quickMenuRow3={quickMenuRow3}
@@ -792,10 +775,26 @@ export default function App() {
               />
             )}
             {activeTab === 'kk' && (
-              <KKModule kkList={kkList} setKkList={setKkList} kkRequests={kkRequests} setKkRequests={setKkRequests} isAdmin={isAdmin} notify={notify} />
+              <KKModule
+                kkList={kkList}
+                setKkList={setKkList}
+                kkRequests={kkRequests}
+                setKkRequests={setKkRequests}
+                isAdmin={isAdmin}
+                notify={notify}
+              />
             )}
             {activeTab === 'jimpitan' && (
-              <JimpitanModule kkList={kkList} jimpitanMap={jimpitanMap} setJimpitanMap={setJimpitanMap} currentMonthKey={currentMonthKey} jimpitanSummary={jimpitanSummary} isAdmin={isAdmin} notify={notify} setKasList={setKasList} />
+              <JimpitanModule
+                kkList={kkList}
+                jimpitanMap={jimpitanMap}
+                setJimpitanMap={setJimpitanMap}
+                currentMonthKey={currentMonthKey}
+                jimpitanSummary={jimpitanSummary}
+                isAdmin={isAdmin}
+                notify={notify}
+                setKasList={setKasList}
+              />
             )}
             {activeTab === 'kas' && (
               <KasModule kasList={kasList} setKasList={setKasList} kasSummary={kasSummary} isAdmin={isAdmin} notify={notify} />
@@ -919,7 +918,6 @@ export default function App() {
   );
 }
 
-// Halaman Kebijakan Privasi (/privasi)
 function PrivasiModule({ pengurus, onBack }) {
   const ketua = pengurus?.[0];
   return (
@@ -934,28 +932,24 @@ function PrivasiModule({ pengurus, onBack }) {
           Kembali
         </button>
       </div>
-
       <section className="space-y-1.5">
         <h3 className="font-bold text-sm">1. Data yang Dikumpulkan</h3>
         <p className="text-[#7A726D]">
-          Aplikasi mencatat data administrasi warga yang diinput pengurus/warga: nomor KK, nama kepala keluarga, alamat/blok, nomor WhatsApp, catatan jimpitan & buku kas, pengajuan E-Surat, aduan, peminjaman aset, serta titik lokasi darurat saat Panic Button ditekan.
+          Aplikasi mencatat data administrasi warga yang diinput pengurus/warga: nomor KK, nama kepala keluarga, anggota keluarga, blok/nomor rumah, nomor WhatsApp, catatan jimpitan & buku kas, pengajuan E-Surat, aduan, peminjaman aset, serta titik lokasi darurat saat Panic Button ditekan.
         </p>
       </section>
-
       <section className="space-y-1.5">
         <h3 className="font-bold text-sm">2. Tujuan Penggunaan Data</h3>
         <p className="text-[#7A726D]">
           Seluruh data digunakan semata-mata untuk pelayanan RT 01 RW 02, transparansi keuangan lingkungan, koordinasi ronda/keamanan, pemberdayaan UMKM M-Food, dan respon keadaan darurat.
         </p>
       </section>
-
       <section className="space-y-1.5">
         <h3 className="font-bold text-sm">3. Penyimpanan & Keamanan</h3>
         <p className="text-[#7A726D]">
           Data disimpan secara lokal di perangkat (localStorage) dan disinkronkan ke Google Sheets milik pengurus melalui Google Apps Script. Kami tidak menjual atau menyewakan data warga kepada pihak ketiga.
         </p>
       </section>
-
       <section className="space-y-1.5">
         <h3 className="font-bold text-sm">4. Hak Warga & Kontak Pengurus</h3>
         <p className="text-[#7A726D]">
@@ -966,7 +960,6 @@ function PrivasiModule({ pengurus, onBack }) {
   );
 }
 
-// Komponen modul lainnya tetap sama seperti versi sebelumnya
 function DashboardView({ announcements, setAnnouncements, isAdmin, notify, todayRonda, quickMenuRow1, quickMenuRow2, quickMenuRow3, setActiveTab, gallery, stores }) {
   const [newAnnTitle, setNewAnnTitle] = useState('');
   const [newAnnContent, setNewAnnContent] = useState('');
@@ -994,7 +987,7 @@ function DashboardView({ announcements, setAnnouncements, isAdmin, notify, today
             <Sparkles className="w-3.5 h-3.5 text-[#0D9488]" /> Ronda Malam Ini: {todayRonda?.group}
           </span>
           <h2 className="text-lg sm:text-xl font-bold leading-snug">{announcements[0]?.title || 'Selamat Datang di Megantoro Smart'}</h2>
-          <p className="text-xs sm:text-sm text-[#2D2926]/80 max-w-xl">{announcements[0]?.content || 'Portal administrasi, jimpitan Rp 5.000/minggu, UMKM M-Food, dan respon darurat warga RT 01 RW 02.'}</p>
+          <p className="text-xs sm:text-sm text-[#2D2926]/80 max-w-xl">{announcements[0]?.content}</p>
         </div>
         <div className="flex flex-wrap gap-2 shrink-0">
           <button onClick={() => setActiveTab('surat')} className="rounded-full bg-[#2D2926] text-white px-4 py-2.5 text-xs font-semibold hover:bg-black transition">Ajukan E-Surat</button>
@@ -1080,60 +1073,230 @@ function DashboardView({ announcements, setAnnouncements, isAdmin, notify, today
   );
 }
 
+// ============================================================================
+// MODUL 2: DATA KK LENGKAP + EDIT NAMA, NO KK, BLOK RUMAH, WA & ANGGOTA KELUARGA
+// ============================================================================
 function KKModule({ kkList, setKkList, kkRequests, setKkRequests, isAdmin, notify }) {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('Semua');
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState({ noKK: '', headName: '', address: '', wa: '', status: 'Tetap', membersText: '' });
+  const [memberDraft, setMemberDraft] = useState({});
   const [reqForm, setReqForm] = useState({ noKK: '', headName: '', note: '' });
-  const filtered = useMemo(() => kkList.filter((kk) => (kk.headName.toLowerCase().includes(search.toLowerCase()) || kk.noKK.toLowerCase().includes(search.toLowerCase()) || kk.address.toLowerCase().includes(search.toLowerCase())) && (statusFilter === 'Semua' || kk.status === statusFilter)), [kkList, search, statusFilter]);
+
+  const filtered = useMemo(
+    () =>
+      kkList.filter(
+        (kk) =>
+          (kk.headName.toLowerCase().includes(search.toLowerCase()) ||
+            String(kk.noKK || '').toLowerCase().includes(search.toLowerCase()) ||
+            String(kk.address || '').toLowerCase().includes(search.toLowerCase()) ||
+            (kk.members || []).some((m) => String(m).toLowerCase().includes(search.toLowerCase()))) &&
+          (statusFilter === 'Semua' || kk.status === statusFilter)
+      ),
+    [kkList, search, statusFilter]
+  );
+
   const handleSaveKK = (e) => {
     e.preventDefault();
     if (!isAdmin) return;
-    if (!editingId && kkList.length >= MAX_KK) return notify(`Kapasitas maksimal ${MAX_KK} KK telah tercapai.`, 'error');
-    const members = form.membersText.split(',').map((s) => s.trim()).filter(Boolean);
-    if (editingId) { setKkList(kkList.map((item) => (item.id === editingId ? { ...item, ...form, members } : item))); notify('Data Kepala Keluarga diperbarui.'); setEditingId(null); }
-    else { setKkList([...kkList, { id: 'kk-' + Date.now(), ...form, members }]); notify('Data Kepala Keluarga berhasil ditambahkan.'); }
+    const members = form.membersText
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (editingId) {
+      setKkList(kkList.map((item) => (item.id === editingId ? { ...item, ...form, members } : item)));
+      notify('Data KK, blok rumah, WA, dan anggota keluarga diperbarui.');
+      setEditingId(null);
+    } else {
+      setKkList([...kkList, { id: 'kk-' + Date.now(), ...form, members }]);
+      notify('Data Kepala Keluarga berhasil ditambahkan.');
+    }
     setForm({ noKK: '', headName: '', address: '', wa: '', status: 'Tetap', membersText: '' });
   };
+
+  const addMemberToKK = (kkId, e) => {
+    e.preventDefault();
+    if (!isAdmin) return;
+    const name = (memberDraft[kkId] || '').trim();
+    if (!name) return;
+    setKkList(
+      kkList.map((kk) =>
+        kk.id === kkId ? { ...kk, members: [...(kk.members || []), name] } : kk
+      )
+    );
+    setMemberDraft({ ...memberDraft, [kkId]: '' });
+    notify(`Anggota "${name}" ditambahkan.`);
+  };
+
+  const removeMemberFromKK = (kkId, idx) => {
+    if (!isAdmin) return;
+    setKkList(
+      kkList.map((kk) =>
+        kk.id === kkId ? { ...kk, members: (kk.members || []).filter((_, i) => i !== idx) } : kk
+      )
+    );
+    notify('Anggota keluarga dihapus.');
+  };
+
   return (
     <div className="space-y-4">
       <div className="rounded-3xl bg-[#F7EFE8] p-5 flex flex-wrap items-center justify-between gap-3">
-        <div><h2 className="font-bold text-base">Data Kepala Keluarga (Kapasitas {MAX_KK} KK)</h2><p className="text-xs text-[#7A726D]">Terdaftar: <span className="font-semibold text-[#0D9488]">{kkList.length}</span> / {MAX_KK} KK</p></div>
+        <div>
+          <h2 className="font-bold text-base">Data Kepala Keluarga & Anggota</h2>
+          <p className="text-xs text-[#7A726D]">
+            Terdaftar: <span className="font-semibold text-[#0D9488]">{kkList.length}</span> KK (Target {MAX_KK} KK)
+          </p>
+        </div>
         <div className="flex flex-wrap gap-2">
-          <input type="text" placeholder="Cari nama / No. KK / blok..." value={search} onChange={(e) => setSearch(e.target.value)} className="rounded-2xl bg-white px-3 py-2 text-xs border border-[#E6DDD5]" />
-          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="rounded-2xl bg-white px-3 py-2 text-xs border border-[#E6DDD5]"><option value="Semua">Semua Status</option><option value="Tetap">Tetap</option><option value="Kontrak/Sewa">Kontrak/Sewa</option></select>
+          <input
+            type="text"
+            placeholder="Cari nama / No. KK / blok / anggota..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="rounded-2xl bg-white px-3 py-2 text-xs border border-[#E6DDD5]"
+          />
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            className="rounded-2xl bg-white px-3 py-2 text-xs border border-[#E6DDD5]"
+          >
+            <option value="Semua">Semua Status</option>
+            <option value="Tetap">Tetap</option>
+            <option value="Kontrak/Sewa">Kontrak/Sewa</option>
+          </select>
         </div>
       </div>
+
       {isAdmin ? (
         <form onSubmit={handleSaveKK} className="rounded-3xl bg-[#F7EFE8] p-5 space-y-3">
-          <h3 className="font-bold text-sm">{editingId ? 'Edit Data KK' : 'Input Data KK Baru (Admin)'}</h3>
+          <div className="flex items-center justify-between">
+            <h3 className="font-bold text-sm">
+              {editingId ? 'Edit Data KK, Blok Rumah, WA & Anggota' : 'Input Data KK Baru (Admin)'}
+            </h3>
+            {editingId && (
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingId(null);
+                  setForm({ noKK: '', headName: '', address: '', wa: '', status: 'Tetap', membersText: '' });
+                }}
+                className="text-xs text-rose-600 font-semibold"
+              >
+                Batal Edit
+              </button>
+            )}
+          </div>
           <div className="grid sm:grid-cols-3 gap-3">
             <input required placeholder="No. KK" value={form.noKK} onChange={(e) => setForm({ ...form, noKK: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2.5 text-xs border border-[#E6DDD5]" />
             <input required placeholder="Nama Kepala Keluarga" value={form.headName} onChange={(e) => setForm({ ...form, headName: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2.5 text-xs border border-[#E6DDD5]" />
-            <input required placeholder="Alamat / Blok" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2.5 text-xs border border-[#E6DDD5]" />
-            <input required placeholder="No. WhatsApp" value={form.wa} onChange={(e) => setForm({ ...form, wa: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2.5 text-xs border border-[#E6DDD5]" />
-            <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2.5 text-xs border border-[#E6DDD5]"><option value="Tetap">Tetap</option><option value="Kontrak/Sewa">Kontrak/Sewa</option></select>
-            <input placeholder="Anggota (pisah koma)" value={form.membersText} onChange={(e) => setForm({ ...form, membersText: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2.5 text-xs border border-[#E6DDD5]" />
+            <input required placeholder="No. Blok / Rumah" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2.5 text-xs border border-[#E6DDD5]" />
+            <input placeholder="No. WhatsApp (08...)" value={form.wa} onChange={(e) => setForm({ ...form, wa: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2.5 text-xs border border-[#E6DDD5]" />
+            <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2.5 text-xs border border-[#E6DDD5]">
+              <option value="Tetap">Tetap</option>
+              <option value="Kontrak/Sewa">Kontrak/Sewa</option>
+            </select>
+            <input placeholder="Anggota keluarga (pisah koma)" value={form.membersText} onChange={(e) => setForm({ ...form, membersText: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2.5 text-xs border border-[#E6DDD5]" />
           </div>
-          <button type="submit" className="rounded-full bg-[#CFA07A] text-white px-5 py-2 text-xs font-semibold">{editingId ? 'Simpan Perubahan' : '+ Tambah KK'}</button>
+          <button type="submit" className="rounded-full bg-[#CFA07A] text-white px-5 py-2 text-xs font-semibold">
+            {editingId ? 'Simpan Perubahan' : '+ Tambah KK'}
+          </button>
         </form>
       ) : (
-        <form onSubmit={(e) => { e.preventDefault(); setKkRequests([{ id: 'req-' + Date.now(), ...reqForm, date: new Date().toLocaleDateString('id-ID'), status: 'Menunggu' }, ...kkRequests]); setReqForm({ noKK: '', headName: '', note: '' }); notify('Usulan perubahan KK dikirim.'); }} className="rounded-3xl bg-[#F7EFE8] p-5 space-y-3">
-          <h3 className="font-bold text-sm">Ajukan Perubahan Data KK</h3>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            setKkRequests([{ id: 'req-' + Date.now(), ...reqForm, date: new Date().toLocaleDateString('id-ID'), status: 'Menunggu' }, ...kkRequests]);
+            setReqForm({ noKK: '', headName: '', note: '' });
+            notify('Usulan perubahan KK dikirim.');
+          }}
+          className="rounded-3xl bg-[#F7EFE8] p-5 space-y-3"
+        >
+          <h3 className="font-bold text-sm">Ajukan Perubahan Data KK / Anggota Keluarga</h3>
           <div className="grid sm:grid-cols-3 gap-2.5">
             <input required placeholder="No. KK" value={reqForm.noKK} onChange={(e) => setReqForm({ ...reqForm, noKK: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2 text-xs border border-[#E6DDD5]" />
             <input required placeholder="Nama KK" value={reqForm.headName} onChange={(e) => setReqForm({ ...reqForm, headName: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2 text-xs border border-[#E6DDD5]" />
-            <input required placeholder="Rincian perubahan" value={reqForm.note} onChange={(e) => setReqForm({ ...reqForm, note: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2 text-xs border border-[#E6DDD5]" />
+            <input required placeholder="Rincian perubahan / nama anggota" value={reqForm.note} onChange={(e) => setReqForm({ ...reqForm, note: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2 text-xs border border-[#E6DDD5]" />
           </div>
-          <button type="submit" className="rounded-full bg-[#0D9488] text-white px-4 py-2 text-xs font-semibold">Kirim Usulan</button>
+          <button type="submit" className="rounded-full bg-[#0D9488] text-white px-4 py-2 text-xs font-semibold">
+            Kirim Usulan
+          </button>
         </form>
       )}
+
       <div className="grid sm:grid-cols-2 gap-3">
         {filtered.map((kk, idx) => (
-          <div key={kk.id} className="rounded-3xl bg-white p-4 border border-[#E6DDD5] space-y-1.5">
-            <div className="flex justify-between"><div><span className="text-[10px] font-semibold text-[#0D9488]">#{idx + 1} • {kk.status}</span><h4 className="font-bold text-sm">{kk.headName}</h4><p className="text-[11px] text-[#7A726D]">No. KK: {kk.noKK}</p></div>{isAdmin && <div className="flex gap-1"><button onClick={() => { setEditingId(kk.id); setForm({ noKK: kk.noKK, headName: kk.headName, address: kk.address, wa: kk.wa, status: kk.status, membersText: (kk.members || []).join(', ') }); }} className="p-1.5 rounded-xl bg-[#F7EFE8]"><Edit3 className="w-3.5 h-3.5" /></button><button onClick={() => setKkList(kkList.filter((k) => k.id !== kk.id))} className="p-1.5 rounded-xl bg-rose-50 text-rose-600"><Trash2 className="w-3.5 h-3.5" /></button></div>}</div>
-            <p className="text-xs text-[#7A726D]">Alamat: {kk.address} • WA: {kk.wa}</p>
+          <div key={kk.id} className="rounded-3xl bg-white p-4 border border-[#E6DDD5] space-y-2.5 text-xs">
+            <div className="flex justify-between items-start gap-2">
+              <div>
+                <span className="text-[10px] font-semibold text-[#0D9488]">
+                  #{idx + 1} • {kk.status} • {(kk.members || []).length} Anggota
+                </span>
+                <h4 className="font-bold text-sm">{kk.headName}</h4>
+                <p className="text-[11px] text-[#7A726D]">No. KK: {kk.noKK}</p>
+              </div>
+              {isAdmin && (
+                <div className="flex gap-1">
+                  <button
+                    onClick={() => {
+                      setEditingId(kk.id);
+                      setForm({
+                        noKK: kk.noKK || '',
+                        headName: kk.headName || '',
+                        address: kk.address || '',
+                        wa: kk.wa || '',
+                        status: kk.status || 'Tetap',
+                        membersText: (kk.members || []).join(', ')
+                      });
+                      window.scrollTo({ top: 180, behavior: 'smooth' });
+                    }}
+                    className="p-1.5 rounded-xl bg-[#F7EFE8]"
+                    title="Edit KK"
+                  >
+                    <Edit3 className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    onClick={() => setKkList(kkList.filter((k) => k.id !== kk.id))}
+                    className="p-1.5 rounded-xl bg-rose-50 text-rose-600"
+                    title="Hapus KK"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              )}
+            </div>
+            <p className="text-[#7A726D]">
+              Blok/Rumah: <b>{kk.address || '-'}</b> • WA: <b>{kk.wa || 'Belum diisi'}</b>
+            </p>
+
+            {(kk.members || []).length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                {kk.members.map((m, mIdx) => (
+                  <span key={mIdx} className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FAF6F2] border border-[#E6DDD5] text-[11px]">
+                    {m}
+                    {isAdmin && (
+                      <button onClick={() => removeMemberFromKK(kk.id, mIdx)} className="text-rose-500 font-bold">
+                        ×
+                      </button>
+                    )}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {isAdmin && (
+              <form onSubmit={(e) => addMemberToKK(kk.id, e)} className="flex gap-1.5 pt-1">
+                <input
+                  placeholder="+ Tambah anggota keluarga..."
+                  value={memberDraft[kk.id] || ''}
+                  onChange={(e) => setMemberDraft({ ...memberDraft, [kk.id]: e.target.value })}
+                  className="flex-1 rounded-xl bg-[#FAF6F2] px-3 py-1.5 text-[11px] border border-[#E6DDD5]"
+                />
+                <button type="submit" className="rounded-xl bg-[#0D9488] text-white px-3 py-1.5 text-[11px] font-semibold">
+                  Tambah
+                </button>
+              </form>
+            )}
           </div>
         ))}
       </div>
@@ -1141,7 +1304,7 @@ function KKModule({ kkList, setKkList, kkRequests, setKkRequests, isAdmin, notif
   );
 }
 
-function JimpitanModule({ kkList, jimpitanMap, setJimpitanMap, currentMonthKey, jimpitanSummary, isAdmin, notify, setKasList }) {
+function JimpitanModule({ kkList, jimpitanMap, setJimpitanMap, currentMonthKey, isAdmin, notify, setKasList }) {
   const [monthKey, setMonthKey] = useState(currentMonthKey);
   const monthData = jimpitanMap[monthKey] || {};
   const toggleWeek = (kkId, weekIdx) => {
@@ -1149,26 +1312,105 @@ function JimpitanModule({ kkList, jimpitanMap, setJimpitanMap, currentMonthKey, 
     const prev = monthData[kkId] || [false, false, false, false];
     setJimpitanMap({ ...jimpitanMap, [monthKey]: { ...monthData, [kkId]: prev.map((v, i) => (i === weekIdx ? !v : v)) } });
   };
+
+  const monthStats = useMemo(() => {
+    let totalCollected = 0;
+    let paidFull = 0;
+    const rows = kkList.map((kk) => {
+      const weeks = monthData[kk.id] || [false, false, false, false];
+      const paidWeeks = weeks.filter(Boolean).length;
+      const paidAmount = paidWeeks * JIMPITAN_WEEKLY_AMOUNT;
+      const shortfall = (4 - paidWeeks) * JIMPITAN_WEEKLY_AMOUNT;
+      totalCollected += paidAmount;
+      if (paidWeeks === 4) paidFull += 1;
+      return { kk, weeks, paidWeeks, paidAmount, shortfall };
+    });
+    const targetTotal = kkList.length * 4 * JIMPITAN_WEEKLY_AMOUNT;
+    const pct = targetTotal > 0 ? Math.round((totalCollected / targetTotal) * 100) : 0;
+    return { totalCollected, targetTotal, paidFull, unpaidCount: kkList.length - paidFull, pct, rows };
+  }, [kkList, monthData]);
+
+  const handleShareWA = () => {
+    const lines = [
+      `*LAPORAN JIMPITAN RT 01 RW 02*`,
+      `Desa Mijen, Kec. Kebonagung, Kab. Demak`,
+      `Periode: ${monthKey}`,
+      `Total Terkumpul: *${formatIDR(monthStats.totalCollected)}* / ${formatIDR(monthStats.targetTotal)} (${monthStats.pct}%)`,
+      `Status Lunas: ${monthStats.paidFull} dari ${kkList.length} KK`,
+      `────────────────────`
+    ];
+    monthStats.rows.forEach((r, idx) => {
+      const status = r.paidWeeks === 4 ? 'LUNAS ✅' : `Kurang ${formatIDR(r.shortfall)} (${r.paidWeeks}/4 mgg)`;
+      lines.push(`${idx + 1}. ${r.kk.headName}: ${status}`);
+    });
+    lines.push(`────────────────────`);
+    lines.push(`_Terima kasih atas partisipasi warga RT 01 RW 02._`);
+    window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleRemindKK = (row) => {
+    const msg = `Assalamu'alaikum ${row.kk.headName}, pengingat iuran Jimpitan RT 01 RW 02 periode ${monthKey}.\n\nStatus saat ini: *${row.paidWeeks}/4 minggu* (${formatIDR(row.paidAmount)}).\nSisa yang belum terbayar: *${formatIDR(row.shortfall)}*.\n\nTerima kasih atas kerja samanya.`;
+    window.open(`https://wa.me/${formatWA(row.kk.wa)}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+  };
+
   return (
     <div className="space-y-4">
       <div className="rounded-3xl bg-[#F7EFE8] p-5 flex flex-wrap items-center justify-between gap-3">
-        <div><h2 className="font-bold text-base">Jimpitan Warga (Rp 5.000 / Minggu)</h2><p className="text-xs text-[#7A726D]">Terkumpul: <span className="font-bold text-[#0D9488]">{formatIDR(jimpitanSummary.totalCollected)}</span></p></div>
-        <div className="flex gap-2">
+        <div>
+          <h2 className="font-bold text-base">Jimpitan Warga (Rp 5.000 / Minggu)</h2>
+          <p className="text-xs text-[#7A726D]">Periode {monthKey} • Progres {monthStats.pct}%</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
           <input type="month" value={monthKey} onChange={(e) => setMonthKey(e.target.value)} className="rounded-2xl bg-white px-3 py-2 text-xs border border-[#E6DDD5]" />
-          <button onClick={() => window.open(`https://wa.me/?text=${encodeURIComponent(`Laporan Jimpitan RT 01 RW 02 (${monthKey})\nTotal: ${formatIDR(jimpitanSummary.totalCollected)}`)}`, '_blank')} className="rounded-full bg-[#0D9488] text-white px-4 py-2 text-xs font-semibold">Share WA</button>
-          {isAdmin && <button onClick={() => { setKasList((p) => [{ id: 'kas-' + Date.now(), date: new Date().toISOString().slice(0, 10), type: 'income', category: 'Jimpitan', description: `Rekap Jimpitan ${monthKey}`, amount: jimpitanSummary.totalCollected }, ...p]); notify('Disinkronkan ke Buku Kas.'); }} className="rounded-full bg-[#CFA07A] text-white px-4 py-2 text-xs font-semibold">Catat Kas</button>}
+          <button onClick={handleShareWA} className="rounded-full bg-[#0D9488] text-white px-4 py-2 text-xs font-semibold flex items-center gap-1.5">
+            <Share2 className="w-3.5 h-3.5" /> Share WA
+          </button>
+          {isAdmin && (
+            <button
+              onClick={() => {
+                setKasList((p) => [{ id: 'kas-' + Date.now(), date: new Date().toISOString().slice(0, 10), type: 'income', category: 'Jimpitan', description: `Rekap Jimpitan ${monthKey}`, amount: monthStats.totalCollected }, ...p]);
+                notify('Disinkronkan ke Buku Kas.');
+              }}
+              className="rounded-full bg-[#CFA07A] text-white px-4 py-2 text-xs font-semibold"
+            >
+              Catat Kas
+            </button>
+          )}
         </div>
       </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="rounded-3xl bg-[#E6F4F1] p-4"><p className="text-[11px] text-[#0D9488]">Total Terkumpul</p><p className="font-bold text-sm text-[#0D9488]">{formatIDR(monthStats.totalCollected)}</p></div>
+        <div className="rounded-3xl bg-white border border-[#E6DDD5] p-4"><p className="text-[11px] text-[#7A726D]">Target Bulanan</p><p className="font-bold text-sm">{formatIDR(monthStats.targetTotal)}</p></div>
+        <div className="rounded-3xl bg-[#E6F4F1] p-4"><p className="text-[11px] text-[#0D9488]">KK Lunas (4/4)</p><p className="font-bold text-sm text-[#0D9488]">{monthStats.paidFull} KK</p></div>
+        <div className="rounded-3xl bg-[#F8ECE2] p-4"><p className="text-[11px] text-[#C6936B]">Belum Lunas</p><p className="font-bold text-sm text-[#C6936B]">{monthStats.unpaidCount} KK</p></div>
+      </div>
+
       <div className="rounded-3xl bg-white border border-[#E6DDD5] divide-y divide-[#F5EFEA]">
-        {kkList.map((kk) => {
-          const weeks = monthData[kk.id] || [false, false, false, false];
-          return (
-            <div key={kk.id} className="p-3.5 flex items-center justify-between text-xs">
-              <div><p className="font-semibold">{kk.headName}</p><p className="text-[10px] text-[#7A726D]">{kk.address}</p></div>
-              <div className="flex gap-1.5">{[0, 1, 2, 3].map((w) => <button key={w} onClick={() => toggleWeek(kk.id, w)} className={`w-7 h-7 rounded-xl font-bold ${weeks[w] ? 'bg-[#0D9488] text-white' : 'bg-[#F7EFE8]'}`}>{weeks[w] ? '✓' : w + 1}</button>)}</div>
+        {monthStats.rows.map((row) => (
+          <div key={row.kk.id} className="p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div>
+              <p className="font-semibold">{row.kk.headName}</p>
+              <p className="text-[10px] text-[#7A726D]">
+                {row.kk.address} • {row.paidWeeks === 4 ? <span className="text-[#0D9488] font-semibold">Lunas</span> : <span className="text-[#C6936B] font-semibold">Kurang {formatIDR(row.shortfall)}</span>}
+              </p>
             </div>
-          );
-        })}
+            <div className="flex items-center gap-2">
+              <div className="flex gap-1.5">
+                {[0, 1, 2, 3].map((w) => (
+                  <button key={w} onClick={() => toggleWeek(row.kk.id, w)} className={`w-7 h-7 rounded-xl font-bold ${row.weeks[w] ? 'bg-[#0D9488] text-white' : 'bg-[#F7EFE8]'}`}>
+                    {row.weeks[w] ? '✓' : w + 1}
+                  </button>
+                ))}
+              </div>
+              {row.paidWeeks < 4 && row.kk.wa && (
+                <button onClick={() => handleRemindKK(row)} className="px-2.5 py-1.5 rounded-xl bg-[#F8ECE2] text-[#C6936B] text-[10px] font-semibold">
+                  Ingatkan
+                </button>
+              )}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -1230,41 +1472,258 @@ function SuratModule({ suratList, setSuratList, pengurus, isAdmin, notify }) {
 }
 
 function MFoodModule({ stores, setStores, isAdmin, notify }) {
-  const [form, setForm] = useState({ name: '', category: 'Makanan', wa: '', desc: '' });
+  const [selectedStoreId, setSelectedStoreId] = useState(null);
+  const [storeForm, setStoreForm] = useState({ name: '', category: 'Makanan', wa: '', desc: '' });
+  const [prodForm, setProdForm] = useState({ name: '', price: '', type: 'Makanan', photo: '' });
+  const [checkout, setCheckout] = useState({ productId: '', qty: 1, customerName: '', address: '', payment: 'Cash', delivery: 'Diantar' });
+  const [reviewText, setReviewText] = useState('');
+  const [reviewRating, setReviewRating] = useState(5);
+
+  const selectedStore = stores.find((s) => s.id === selectedStoreId) || null;
+
+  const handlePhotoUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => setProdForm((prev) => ({ ...prev, photo: reader.result }));
+    reader.readAsDataURL(file);
+  };
+
+  const addStore = (e) => {
+    e.preventDefault();
+    if (!isAdmin) return;
+    setStores([{ id: 'st-' + Date.now(), ...storeForm, products: [], reviews: [] }, ...stores]);
+    setStoreForm({ name: '', category: 'Makanan', wa: '', desc: '' });
+    notify('Gerai M-Food berhasil ditambahkan.');
+  };
+
+  const addProduct = (e) => {
+    e.preventDefault();
+    if (!isAdmin || !selectedStore) return;
+    const newProd = { id: 'pr-' + Date.now(), ...prodForm, price: Number(prodForm.price) };
+    setStores(stores.map((s) => (s.id === selectedStore.id ? { ...s, products: [...(s.products || []), newProd] } : s)));
+    setProdForm({ name: '', price: '', type: 'Makanan', photo: '' });
+    notify('Produk ditambahkan ke gerai.');
+  };
+
+  const deleteProduct = (prodId) => {
+    if (!isAdmin || !selectedStore) return;
+    setStores(stores.map((s) => (s.id === selectedStore.id ? { ...s, products: (s.products || []).filter((p) => p.id !== prodId) } : s)));
+    notify('Produk dihapus.');
+  };
+
+  const submitReview = (e) => {
+    e.preventDefault();
+    if (!selectedStore || !reviewText.trim()) return;
+    const rev = { id: 'rev-' + Date.now(), rating: Number(reviewRating), text: reviewText.trim() };
+    setStores(stores.map((s) => (s.id === selectedStore.id ? { ...s, reviews: [rev, ...(s.reviews || [])] } : s)));
+    setReviewText('');
+    notify('Review & rating warga tersimpan.');
+  };
+
+  const checkoutWA = (e) => {
+    e.preventDefault();
+    if (!selectedStore) return;
+    const prod = (selectedStore.products || []).find((p) => p.id === checkout.productId) || selectedStore.products?.[0];
+    if (!prod) return notify('Pilih produk terlebih dahulu.', 'error');
+    const total = Number(prod.price) * Number(checkout.qty || 1);
+    const msg = `*PESANAN M-FOOD - ${selectedStore.name}*\nProduk: ${prod.name} x${checkout.qty}\nTotal: ${formatIDR(total)}\nNama Pelanggan: ${checkout.customerName}\nAlamat: ${checkout.address}\nPembayaran: ${checkout.payment}\nPengambilan: ${checkout.delivery}`;
+    window.open(`https://wa.me/${formatWA(selectedStore.wa)}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+  };
+
   return (
     <div className="space-y-4">
-      {isAdmin && (
-        <form onSubmit={(e) => { e.preventDefault(); setStores([{ id: 'st-' + Date.now(), ...form, products: [], reviews: [] }, ...stores]); setForm({ name: '', category: 'Makanan', wa: '', desc: '' }); notify('Gerai ditambahkan.'); }} className="rounded-3xl bg-[#F7EFE8] p-5 grid sm:grid-cols-4 gap-2.5">
-          <input required placeholder="Nama Gerai" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2 text-xs" />
-          <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2 text-xs"><option>Makanan</option><option>Minuman</option><option>Jajanan</option></select>
-          <input required placeholder="WA Penjual" value={form.wa} onChange={(e) => setForm({ ...form, wa: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2 text-xs" />
-          <button type="submit" className="rounded-full bg-[#CFA07A] text-white px-4 py-2 text-xs font-semibold">+ Gerai</button>
-        </form>
+      {!selectedStore ? (
+        <>
+          {isAdmin && (
+            <form onSubmit={addStore} className="rounded-3xl bg-[#F7EFE8] p-5 space-y-3">
+              <h3 className="font-bold text-sm">Tambah Gerai M-Food Warga (Admin)</h3>
+              <div className="grid sm:grid-cols-4 gap-2.5">
+                <input required placeholder="Nama Gerai" value={storeForm.name} onChange={(e) => setStoreForm({ ...storeForm, name: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2 text-xs border border-[#E6DDD5]" />
+                <select value={storeForm.category} onChange={(e) => setStoreForm({ ...storeForm, category: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2 text-xs border border-[#E6DDD5]"><option>Makanan</option><option>Minuman</option><option>Jajanan</option><option>Bahan Pokok</option></select>
+                <input required placeholder="WA Penjual (08...)" value={storeForm.wa} onChange={(e) => setStoreForm({ ...storeForm, wa: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2 text-xs border border-[#E6DDD5]" />
+                <input placeholder="Deskripsi singkat" value={storeForm.desc} onChange={(e) => setStoreForm({ ...storeForm, desc: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2 text-xs border border-[#E6DDD5]" />
+              </div>
+              <button type="submit" className="rounded-full bg-[#CFA07A] text-white px-5 py-2 text-xs font-semibold">+ Tambah Gerai</button>
+            </form>
+          )}
+          <div className="grid sm:grid-cols-2 gap-3">
+            {stores.map((s) => (
+              <div key={s.id} onClick={() => setSelectedStoreId(s.id)} className="cursor-pointer rounded-3xl bg-white p-4 border border-[#E6DDD5] hover:border-[#0D9488] transition space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#F8ECE2] text-[#C6936B] font-semibold">{s.category}</span>
+                  <span className="text-xs font-semibold text-[#0D9488] flex items-center gap-1"><Star className="w-3.5 h-3.5 fill-current" /> {s.reviews?.length ? (s.reviews.reduce((a, b) => a + b.rating, 0) / s.reviews.length).toFixed(1) : 'Baru'}</span>
+                </div>
+                <h4 className="font-bold text-sm">{s.name}</h4>
+                <p className="text-xs text-[#7A726D]">{s.desc || 'UMKM warga RT 01 RW 02'}</p>
+                <p className="text-[11px] text-[#0D9488] font-medium">{(s.products || []).length} Produk • Masuk Gerai →</p>
+              </div>
+            ))}
+          </div>
+        </>
+      ) : (
+        <div className="space-y-4">
+          <div className="rounded-3xl bg-[#F7EFE8] p-4 flex items-center justify-between">
+            <div>
+              <button onClick={() => setSelectedStoreId(null)} className="text-xs text-[#0D9488] font-semibold flex items-center gap-1 mb-1"><ChevronLeft className="w-4 h-4" /> Kembali ke Daftar Gerai</button>
+              <h3 className="font-bold text-base">{selectedStore.name}</h3>
+              <p className="text-xs text-[#7A726D]">{selectedStore.category} • WA: {selectedStore.wa}</p>
+            </div>
+            {isAdmin && <button onClick={() => { setStores(stores.filter((x) => x.id !== selectedStore.id)); setSelectedStoreId(null); notify('Gerai dihapus.'); }} className="rounded-full bg-rose-50 text-rose-600 px-3 py-1.5 text-xs font-semibold">Hapus Gerai</button>}
+          </div>
+          {isAdmin && (
+            <form onSubmit={addProduct} className="rounded-3xl bg-white p-4 border border-[#E6DDD5] grid sm:grid-cols-4 gap-2.5">
+              <input required placeholder="Nama produk" value={prodForm.name} onChange={(e) => setProdForm({ ...prodForm, name: e.target.value })} className="rounded-2xl bg-[#FAF6F2] px-3 py-2 text-xs" />
+              <input type="number" required placeholder="Harga (Rp)" value={prodForm.price} onChange={(e) => setProdForm({ ...prodForm, price: e.target.value })} className="rounded-2xl bg-[#FAF6F2] px-3 py-2 text-xs" />
+              <input type="file" accept="image/*" onChange={handlePhotoUpload} className="text-xs" />
+              <button type="submit" className="rounded-full bg-[#0D9488] text-white text-xs font-semibold py-2">+ Produk</button>
+            </form>
+          )}
+          <div className="grid sm:grid-cols-3 gap-3">
+            {(selectedStore.products || []).map((p) => (
+              <div key={p.id} className="rounded-3xl bg-white p-3 border border-[#E6DDD5] space-y-2">
+                <div className="aspect-video rounded-2xl bg-[#FAF6F2] overflow-hidden flex items-center justify-center">{p.photo ? <img src={p.photo} alt={p.name} className="w-full h-full object-cover" /> : <UtensilsCrossed className="w-6 h-6 text-[#C6936B]" />}</div>
+                <div className="flex items-start justify-between gap-2"><div><p className="font-bold text-xs">{p.name}</p><p className="text-xs text-[#0D9488] font-semibold">{formatIDR(p.price)}</p></div>{isAdmin && <button onClick={() => deleteProduct(p.id)} className="text-rose-500 p-1"><Trash2 className="w-3.5 h-3.5" /></button>}</div>
+              </div>
+            ))}
+          </div>
+          <form onSubmit={checkoutWA} className="rounded-3xl bg-[#F7EFE8] p-5 space-y-3">
+            <h4 className="font-bold text-sm">Pesan & Checkout ke WhatsApp Penjual</h4>
+            <div className="grid sm:grid-cols-3 gap-2.5">
+              <select value={checkout.productId} onChange={(e) => setCheckout({ ...checkout, productId: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs">{(selectedStore.products || []).map((p) => <option key={p.id} value={p.id}>{p.name} ({formatIDR(p.price)})</option>)}</select>
+              <input type="number" min="1" value={checkout.qty} onChange={(e) => setCheckout({ ...checkout, qty: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs" />
+              <input required placeholder="Nama Pelanggan" value={checkout.customerName} onChange={(e) => setCheckout({ ...checkout, customerName: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs" />
+              <input required placeholder="Alamat Antar / Blok" value={checkout.address} onChange={(e) => setCheckout({ ...checkout, address: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs" />
+              <select value={checkout.payment} onChange={(e) => setCheckout({ ...checkout, payment: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs"><option>Cash</option><option>Transfer</option></select>
+              <select value={checkout.delivery} onChange={(e) => setCheckout({ ...checkout, delivery: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs"><option>Diantar</option><option>Diambil di Gerai</option></select>
+            </div>
+            <button type="submit" className="rounded-full bg-[#0D9488] text-white px-5 py-2.5 text-xs font-semibold flex items-center gap-2"><Send className="w-4 h-4" /> Checkout ke WA Penjual</button>
+          </form>
+          <div className="rounded-3xl bg-white p-4 border border-[#E6DDD5] space-y-3">
+            <h4 className="font-bold text-sm">Rating & Review Warga</h4>
+            <form onSubmit={submitReview} className="flex flex-wrap gap-2">
+              <select value={reviewRating} onChange={(e) => setReviewRating(e.target.value)} className="rounded-2xl bg-[#FAF6F2] px-3 py-2 text-xs">{[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n} Bintang</option>)}</select>
+              <input placeholder="Tulis review warga..." value={reviewText} onChange={(e) => setReviewText(e.target.value)} className="flex-1 rounded-2xl bg-[#FAF6F2] px-3 py-2 text-xs" />
+              <button type="submit" className="rounded-full bg-[#CFA07A] text-white px-4 py-2 text-xs font-semibold">Kirim</button>
+            </form>
+            {(selectedStore.reviews || []).map((r) => <div key={r.id} className="rounded-2xl bg-[#FAF6F2] p-3 text-xs"><span className="font-semibold text-[#C6936B]">{r.rating} ★</span> — {r.text}</div>)}
+          </div>
+        </div>
       )}
-      <div className="grid sm:grid-cols-2 gap-3">{stores.map((s) => <div key={s.id} className="rounded-3xl bg-white p-4 border border-[#E6DDD5] flex justify-between items-center text-xs"><div><b>{s.name}</b><p className="text-[#7A726D]">{s.category}</p></div><a href={`https://wa.me/${formatWA(s.wa)}`} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#0D9488] text-white px-3 py-1.5 font-semibold">Pesan WA</a></div>)}</div>
     </div>
   );
 }
 
 function AduanModule({ aduanList, setAduanList, isAdmin, notify }) {
-  const [form, setForm] = useState({ name: '', category: 'Keamanan', desc: '' });
+  const [form, setForm] = useState({ name: '', category: 'Keamanan', desc: '', photo: '' });
+  const [replyMap, setReplyMap] = useState({});
+  const handlePhotoUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => setForm((prev) => ({ ...prev, photo: reader.result }));
+    reader.readAsDataURL(file);
+  };
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setAduanList([{ id: 'ADU-' + Date.now().toString().slice(-4), ...form, date: new Date().toLocaleDateString('id-ID'), status: 'Diterima', comments: [] }, ...aduanList]);
+    setForm({ name: '', category: 'Keamanan', desc: '', photo: '' });
+    notify('Aduan warga terkirim.');
+  };
+  const addComment = (aduanId, e) => {
+    e.preventDefault();
+    const text = (replyMap[aduanId] || '').trim();
+    if (!text) return;
+    setAduanList(aduanList.map((a) => (a.id === aduanId ? { ...a, comments: [...(a.comments || []), { id: 'cm-' + Date.now(), author: isAdmin ? 'Admin RT' : 'Warga', text, time: new Date().toLocaleString('id-ID') }] } : a)));
+    setReplyMap({ ...replyMap, [aduanId]: '' });
+    notify('Tanggapan ditambahkan.');
+  };
   return (
     <div className="space-y-4">
-      <form onSubmit={(e) => { e.preventDefault(); setAduanList([{ id: 'ADU-' + Date.now().toString().slice(-4), ...form, date: new Date().toLocaleDateString('id-ID'), status: 'Diterima' }, ...aduanList]); setForm({ name: '', category: 'Keamanan', desc: '' }); notify('Aduan terkirim.'); }} className="rounded-3xl bg-[#F7EFE8] p-5 space-y-3">
-        <div className="grid sm:grid-cols-3 gap-2.5"><input required placeholder="Nama" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2 text-xs" /><select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2 text-xs"><option>Keamanan</option><option>Kebersihan</option><option>Infrastruktur</option></select><input required placeholder="Deskripsi" value={form.desc} onChange={(e) => setForm({ ...form, desc: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2 text-xs" /></div>
-        <button type="submit" className="rounded-full bg-[#CFA07A] text-white px-5 py-2 text-xs font-semibold">Kirim Aduan</button>
+      <form onSubmit={handleSubmit} className="rounded-3xl bg-[#F7EFE8] p-5 space-y-3">
+        <h2 className="font-bold text-base">Aduan & Aspirasi Warga</h2>
+        <div className="grid sm:grid-cols-3 gap-2.5">
+          <input required placeholder="Nama Pelapor" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2 text-xs border border-[#E6DDD5]" />
+          <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2 text-xs border border-[#E6DDD5]"><option>Keamanan</option><option>Kebersihan</option><option>Infrastruktur</option><option>Lampu Jalan / Fasilitas</option><option>Lainnya</option></select>
+          <input required placeholder="Deskripsi aduan..." value={form.desc} onChange={(e) => setForm({ ...form, desc: e.target.value })} className="rounded-2xl bg-white px-3.5 py-2 text-xs border border-[#E6DDD5]" />
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <label className="cursor-pointer inline-flex items-center gap-2 rounded-2xl bg-white px-3.5 py-2 text-xs border border-[#E6DDD5] font-medium"><Camera className="w-4 h-4 text-[#0D9488]" /><span>{form.photo ? 'Foto Bukti Terpilih' : 'Upload Foto Bukti'}</span><input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" /></label>
+          <button type="submit" className="rounded-full bg-[#CFA07A] text-white px-5 py-2 text-xs font-semibold">Kirim Aduan</button>
+        </div>
+        {form.photo && <img src={form.photo} alt="Preview bukti" className="w-28 h-20 object-cover rounded-2xl border border-[#E6DDD5]" />}
       </form>
-      <div className="space-y-2">{aduanList.map((a) => <div key={a.id} className="rounded-3xl bg-white p-4 border border-[#E6DDD5] flex justify-between items-center text-xs"><div><b>{a.desc}</b><p className="text-[#7A726D]">{a.name} • {a.status}</p></div>{isAdmin && a.status !== 'Selesai' && <button onClick={() => setAduanList(aduanList.map((x) => x.id === a.id ? { ...x, status: 'Selesai' } : x))} className="rounded-full bg-[#0D9488] text-white px-3 py-1">Selesai</button>}</div>)}</div>
+      <div className="space-y-3">
+        {aduanList.map((a) => (
+          <div key={a.id} className="rounded-3xl bg-white p-4 border border-[#E6DDD5] text-xs space-y-3">
+            <div className="flex flex-wrap justify-between items-start gap-2">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2"><span className="px-2 py-0.5 rounded-full bg-[#F8ECE2] text-[#C6936B] font-semibold text-[10px]">{a.category}</span><span className="text-[10px] text-[#7A726D]">{a.date}</span></div>
+                <p className="font-bold text-sm">{a.desc}</p>
+                <p className="text-[#7A726D]">Pelapor: {a.name} • Status: <b className="text-[#0D9488]">{a.status}</b></p>
+              </div>
+              {isAdmin && (
+                <div className="flex gap-1.5">
+                  {a.status !== 'Diproses' && a.status !== 'Selesai' && <button onClick={() => setAduanList(aduanList.map((x) => (x.id === a.id ? { ...x, status: 'Diproses' } : x)))} className="rounded-full bg-[#F8ECE2] text-[#C6936B] px-3 py-1 font-semibold">Proses</button>}
+                  {a.status !== 'Selesai' && <button onClick={() => setAduanList(aduanList.map((x) => (x.id === a.id ? { ...x, status: 'Selesai' } : x)))} className="rounded-full bg-[#0D9488] text-white px-3 py-1 font-semibold">Selesai</button>}
+                  <button onClick={() => setAduanList(aduanList.filter((x) => x.id !== a.id))} className="p-1.5 rounded-xl bg-rose-50 text-rose-600"><Trash2 className="w-3.5 h-3.5" /></button>
+                </div>
+              )}
+            </div>
+            {a.photo && <img src={a.photo} alt="Bukti aduan" className="w-full max-w-xs h-40 object-cover rounded-2xl border border-[#E6DDD5]" />}
+            <div className="space-y-2 pt-2 border-t border-[#F5EFEA]">
+              {(a.comments || []).map((c) => <div key={c.id} className="rounded-2xl bg-[#FAF6F2] p-2.5"><div className="flex justify-between text-[10px] text-[#7A726D] mb-0.5"><b className="text-[#2D2926]">{c.author}</b><span>{c.time}</span></div><p>{c.text}</p></div>)}
+              <form onSubmit={(e) => addComment(a.id, e)} className="flex gap-2">
+                <input placeholder="Tulis tanggapan / komentar..." value={replyMap[a.id] || ''} onChange={(e) => setReplyMap({ ...replyMap, [a.id]: e.target.value })} className="flex-1 rounded-2xl bg-[#FAF6F2] px-3 py-2 text-xs" />
+                <button type="submit" className="rounded-full bg-[#0D9488] text-white px-4 py-1.5 text-xs font-semibold">Kirim</button>
+              </form>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
 
 function RondaModule({ rondaSchedule, setRondaSchedule, rondaLogs, setRondaLogs, isAdmin, notify }) {
-  const [note, setNote] = useState('');
+  const [logForm, setLogForm] = useState({ group: rondaSchedule[0]?.group || 'Regu A', status: 'Aman & Terkendali', note: '' });
+  const addLog = (e) => {
+    e.preventDefault();
+    if (!logForm.note.trim()) return;
+    setRondaLogs([{ id: 'rl-' + Date.now(), date: new Date().toLocaleString('id-ID'), group: logForm.group, status: logForm.status, note: logForm.note.trim() }, ...rondaLogs]);
+    setLogForm({ ...logForm, note: '' });
+    notify('Log laporan ronda tersimpan.');
+  };
   return (
     <div className="space-y-4">
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">{rondaSchedule.map((r) => <div key={r.id} className="rounded-3xl bg-white p-4 border border-[#E6DDD5] text-xs space-y-1"><div className="flex justify-between"><b className="text-[#0D9488]">{r.day}</b><span>{r.group}</span></div>{isAdmin ? <input value={r.members} onChange={(e) => setRondaSchedule(rondaSchedule.map((x) => x.id === r.id ? { ...x, members: e.target.value } : x))} className="w-full rounded-xl bg-[#FAF6F2] px-2.5 py-1.5" /> : <p>{r.members}</p>}</div>)}</div>
-      <form onSubmit={(e) => { e.preventDefault(); setRondaLogs([{ id: 'rl-' + Date.now(), date: new Date().toLocaleDateString('id-ID'), note }, ...rondaLogs]); setNote(''); notify('Laporan ronda tersimpan.'); }} className="flex gap-2"><input required placeholder="Catatan ronda malam..." value={note} onChange={(e) => setNote(e.target.value)} className="flex-1 rounded-2xl bg-white px-4 py-2 text-xs border border-[#E6DDD5]" /><button type="submit" className="rounded-full bg-[#0D9488] text-white px-5 py-2 text-xs font-semibold">Simpan</button></form>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {rondaSchedule.map((r) => (
+          <div key={r.id} className="rounded-3xl bg-white p-4 border border-[#E6DDD5] text-xs space-y-2">
+            <div className="flex justify-between items-center"><b className="text-[#0D9488] text-sm">{r.day}</b><span className="px-2.5 py-0.5 rounded-full bg-[#F8ECE2] text-[#C6936B] font-semibold">{r.group}</span></div>
+            {isAdmin ? (
+              <div className="space-y-1.5">
+                <input value={r.area || ''} onChange={(e) => setRondaSchedule(rondaSchedule.map((x) => (x.id === r.id ? { ...x, area: e.target.value } : x)))} placeholder="Area patroli..." className="w-full rounded-xl bg-[#FAF6F2] px-2.5 py-1.5 text-xs" />
+                <input value={r.members} onChange={(e) => setRondaSchedule(rondaSchedule.map((x) => (x.id === r.id ? { ...x, members: e.target.value } : x)))} placeholder="Anggota regu..." className="w-full rounded-xl bg-[#FAF6F2] px-2.5 py-1.5 text-xs" />
+              </div>
+            ) : (
+              <div className="space-y-1"><p className="text-[#0D9488] font-medium flex items-center gap-1"><MapPin className="w-3.5 h-3.5" /> {r.area || 'Area RT 01 RW 02'}</p><p className="text-[#7A726D]">{r.members}</p></div>
+            )}
+          </div>
+        ))}
+      </div>
+      <form onSubmit={addLog} className="rounded-3xl bg-[#F7EFE8] p-5 space-y-3">
+        <h3 className="font-bold text-sm">Log Patroli & Laporan Ronda Malam</h3>
+        <div className="grid sm:grid-cols-3 gap-2.5">
+          <select value={logForm.group} onChange={(e) => setLogForm({ ...logForm, group: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs border border-[#E6DDD5]">{rondaSchedule.map((r) => <option key={r.id} value={r.group}>{r.group} ({r.day})</option>)}</select>
+          <select value={logForm.status} onChange={(e) => setLogForm({ ...logForm, status: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs border border-[#E6DDD5]"><option>Aman & Terkendali</option><option>Perlu Perhatian</option><option>Ada Kejadian</option></select>
+          <input required placeholder="Catatan patroli malam..." value={logForm.note} onChange={(e) => setLogForm({ ...logForm, note: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs border border-[#E6DDD5]" />
+        </div>
+        <button type="submit" className="rounded-full bg-[#0D9488] text-white px-5 py-2 text-xs font-semibold">Simpan Log Ronda</button>
+      </form>
+      <div className="rounded-3xl bg-white p-4 border border-[#E6DDD5] space-y-2 text-xs">
+        <h4 className="font-bold text-sm">Riwayat Log Ronda</h4>
+        {rondaLogs.length === 0 ? <p className="text-[#7A726D]">Belum ada log patroli tercatat.</p> : rondaLogs.map((l) => <div key={l.id} className="rounded-2xl bg-[#FAF6F2] p-3 flex flex-wrap justify-between gap-2"><div><p className="font-semibold">{l.group || 'Regu Ronda'} — <span className="text-[#0D9488]">{l.status || 'Aman'}</span></p><p className="text-[#7A726D]">{l.note}</p></div><span className="text-[10px] text-[#7A726D]">{l.date}</span></div>)}
+      </div>
     </div>
   );
 }
@@ -1287,27 +1746,172 @@ function AssetsModule({ assets, setAssets, assetLoans, setAssetLoans, isAdmin, n
 }
 
 function PanicModule({ panicLogs, setPanicLogs, notify }) {
+  const [gpsLocation, setGpsLocation] = useState('');
+  const [locLoading, setLocLoading] = useState(false);
+  const captureGPS = () => {
+    if (!navigator.geolocation) return notify('Perangkat tidak mendukung GPS.', 'error');
+    setLocLoading(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setGpsLocation(`https://maps.google.com/?q=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`);
+        setLocLoading(false);
+        notify('Lokasi GPS darurat berhasil diambil.');
+      },
+      () => { setLocLoading(false); notify('Gagal mengambil lokasi GPS.', 'error'); }
+    );
+  };
+  const triggerPanic = (contact) => {
+    const timeStr = new Date().toLocaleString('id-ID');
+    const locText = gpsLocation || 'Belum diambil (RT 01 RW 02 Desa Mijen)';
+    setPanicLogs([{ id: 'PAN-' + Date.now(), type: 'Darurat WA', target: contact.name, location: locText, time: timeStr }, ...panicLogs]);
+    notify(`Peringatan darurat dikirim ke ${contact.name}`);
+    window.open(`https://wa.me/${formatWA(contact.wa)}?text=${encodeURIComponent(`🚨 *DARURAT RT 01 RW 02 DESA MIJEN!*\nWaktu: ${timeStr}\nLokasi: ${locText}`)}`, '_blank', 'noopener,noreferrer');
+  };
   return (
-    <div className="space-y-3">{EMERGENCY_CONTACTS.map((c) => <button key={c.name} onClick={() => { setPanicLogs([{ id: 'PAN-' + Date.now(), target: c.name, time: new Date().toLocaleString('id-ID') }, ...panicLogs]); notify(`Peringatan dikirim ke ${c.name}`); window.open(`https://wa.me/${formatWA(c.wa)}?text=${encodeURIComponent('DARURAT RT 01 RW 02 Desa Mijen!')}`, '_blank'); }} className="w-full rounded-3xl bg-rose-600 text-white p-4 text-sm font-semibold flex justify-between items-center"><span>{c.name}</span><span>Kirim WA</span></button>)}</div>
+    <div className="space-y-4">
+      <div className="rounded-3xl bg-rose-50 border border-rose-200 p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div><h2 className="font-bold text-rose-700 text-base">Panic Button Darurat</h2><p className="text-xs text-rose-600">Ambil lokasi GPS lalu kirim peringatan ke kontak darurat.</p></div>
+          <button onClick={captureGPS} disabled={locLoading} className="rounded-full bg-white text-rose-700 border border-rose-200 px-4 py-2 text-xs font-semibold flex items-center gap-1.5"><MapPin className="w-4 h-4" /> {locLoading ? 'Mengambil GPS...' : 'Ambil Lokasi GPS'}</button>
+        </div>
+        {gpsLocation && <p className="text-xs text-[#2D2926] bg-white rounded-2xl px-3.5 py-2 border border-rose-100">Lokasi aktif: <a href={gpsLocation} target="_blank" rel="noopener noreferrer" className="text-[#0D9488] underline font-semibold">{gpsLocation}</a></p>}
+        <div className="grid sm:grid-cols-2 gap-2.5">{EMERGENCY_CONTACTS.map((c) => <button key={c.name} onClick={() => triggerPanic(c)} className="rounded-3xl bg-rose-600 hover:bg-rose-700 text-white p-4 text-left transition flex items-center justify-between"><div><p className="font-bold text-sm">{c.name}</p><p className="text-[11px] text-white/85">{c.role}</p></div><Send className="w-4 h-4 shrink-0" /></button>)}</div>
+      </div>
+      <div className="rounded-3xl bg-white p-4 border border-[#E6DDD5] space-y-2 text-xs">
+        <h3 className="font-bold text-sm">Riwayat Log Panic Button</h3>
+        {panicLogs.length === 0 ? <p className="text-[#7A726D]">Belum ada riwayat panggilan darurat.</p> : panicLogs.map((log) => <div key={log.id} className="rounded-2xl bg-[#FAF6F2] p-3 flex flex-wrap justify-between gap-2"><div><p className="font-semibold text-rose-700">{log.target}</p><p className="text-[#7A726D]">{log.location}</p></div><span className="text-[10px] text-[#7A726D]">{log.time}</span></div>)}
+      </div>
+    </div>
   );
 }
 
 function GalleryModule({ gallery, setGallery, isAdmin, notify }) {
   const [title, setTitle] = useState('');
+  const [photos, setPhotos] = useState(['', '', '', '']);
+  const [commentMap, setCommentMap] = useState({});
+  const handleUploadSide = (idx, e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => setPhotos((prev) => prev.map((p, i) => (i === idx ? reader.result : p)));
+    reader.readAsDataURL(file);
+  };
+  const addGallery = (e) => {
+    e.preventDefault();
+    if (!title.trim()) return;
+    setGallery([{ id: 'gal-' + Date.now(), title: title.trim(), date: new Date().toLocaleDateString('id-ID'), photos: photos.filter(Boolean), likes: 0, comments: [] }, ...gallery]);
+    setTitle('');
+    setPhotos(['', '', '', '']);
+    notify('Album Galeri 4 Sisi ditambahkan.');
+  };
+  const addComment = (galId, e) => {
+    e.preventDefault();
+    const text = (commentMap[galId] || '').trim();
+    if (!text) return;
+    setGallery(gallery.map((g) => (g.id === galId ? { ...g, comments: [...(g.comments || []), { id: 'gc-' + Date.now(), author: isAdmin ? 'Admin RT' : 'Warga', text }] } : g)));
+    setCommentMap({ ...commentMap, [galId]: '' });
+  };
   return (
     <div className="space-y-4">
-      {isAdmin && <form onSubmit={(e) => { e.preventDefault(); setGallery([{ id: 'gal-' + Date.now(), title, date: new Date().toLocaleDateString('id-ID'), photos: [], likes: 0, comments: [] }, ...gallery]); setTitle(''); notify('Galeri ditambahkan.'); }} className="flex gap-2"><input required placeholder="Judul kegiatan..." value={title} onChange={(e) => setTitle(e.target.value)} className="flex-1 rounded-2xl bg-white px-4 py-2 text-xs border border-[#E6DDD5]" /><button type="submit" className="rounded-full bg-[#CFA07A] text-white px-5 py-2 text-xs font-semibold">+ Galeri</button></form>}
-      <div className="grid sm:grid-cols-2 gap-3">{gallery.map((g) => <div key={g.id} className="rounded-3xl bg-white p-4 border border-[#E6DDD5] text-xs"><b>{g.title}</b><p className="text-[#7A726D]">{g.date}</p></div>)}</div>
+      {isAdmin && (
+        <form onSubmit={addGallery} className="rounded-3xl bg-[#F7EFE8] p-5 space-y-3">
+          <h3 className="font-bold text-sm">Tambah Dokumentasi Galeri 4 Sisi (Admin)</h3>
+          <input required placeholder="Judul kegiatan RT..." value={title} onChange={(e) => setTitle(e.target.value)} className="w-full rounded-2xl bg-white px-4 py-2 text-xs border border-[#E6DDD5]" />
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            {['Sisi 1 (Depan)', 'Sisi 2 (Kanan)', 'Sisi 3 (Belakang)', 'Sisi 4 (Kiri)'].map((label, idx) => (
+              <label key={label} className="cursor-pointer rounded-2xl bg-white border border-dashed border-[#CFA07A] p-3 text-center text-[11px] flex flex-col items-center justify-center gap-1 min-h-[84px] overflow-hidden">
+                {photos[idx] ? <img src={photos[idx]} alt={label} className="w-full h-16 object-cover rounded-xl" /> : <><Camera className="w-4 h-4 text-[#0D9488]" /><span className="text-[#7A726D]">{label}</span></>}
+                <input type="file" accept="image/*" onChange={(e) => handleUploadSide(idx, e)} className="hidden" />
+              </label>
+            ))}
+          </div>
+          <button type="submit" className="rounded-full bg-[#CFA07A] text-white px-5 py-2 text-xs font-semibold">+ Publikasikan Galeri</button>
+        </form>
+      )}
+      <div className="grid sm:grid-cols-2 gap-4">
+        {gallery.map((g) => (
+          <div key={g.id} className="rounded-3xl bg-white p-4 border border-[#E6DDD5] text-xs space-y-3">
+            <div className="flex justify-between items-start">
+              <div><b className="text-sm">{g.title}</b><p className="text-[#7A726D] text-[10px]">{g.date}</p></div>
+              <div className="flex items-center gap-1.5">
+                <button onClick={() => setGallery(gallery.map((x) => (x.id === g.id ? { ...x, likes: Number(x.likes || 0) + 1 } : x)))} className="px-2.5 py-1 rounded-full bg-[#E6F4F1] text-[#0D9488] font-semibold flex items-center gap-1"><ThumbsUp className="w-3.5 h-3.5" /> {g.likes || 0}</button>
+                {isAdmin && <button onClick={() => setGallery(gallery.filter((x) => x.id !== g.id))} className="p-1.5 rounded-xl bg-rose-50 text-rose-600"><Trash2 className="w-3.5 h-3.5" /></button>}
+              </div>
+            </div>
+            {(g.photos || []).length > 0 && <div className="grid grid-cols-2 gap-2">{g.photos.slice(0, 4).map((p, idx) => <img key={idx} src={p} alt={`${g.title} ${idx + 1}`} className="w-full h-28 object-cover rounded-2xl border border-[#EFE6DE]" />)}</div>}
+            <div className="space-y-1.5 pt-2 border-t border-[#F5EFEA]">
+              {(g.comments || []).map((c) => <div key={c.id} className="rounded-xl bg-[#FAF6F2] px-2.5 py-1.5"><b>{c.author}:</b> {c.text}</div>)}
+              <form onSubmit={(e) => addComment(g.id, e)} className="flex gap-2">
+                <input placeholder="Komentar warga..." value={commentMap[g.id] || ''} onChange={(e) => setCommentMap({ ...commentMap, [g.id]: e.target.value })} className="flex-1 rounded-2xl bg-[#FAF6F2] px-3 py-1.5 text-xs" />
+                <button type="submit" className="rounded-full bg-[#0D9488] text-white px-3 py-1 text-xs font-semibold">Kirim</button>
+              </form>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
 
 function PengurusModule({ pengurus, setPengurus, isAdmin, notify }) {
-  const [form, setForm] = useState({ name: '', role: '', wa: '' });
+  const [form, setForm] = useState({ name: '', role: '', wa: '', photo: '' });
+  const [editingId, setEditingId] = useState(null);
+  const handlePhotoUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => setForm((prev) => ({ ...prev, photo: reader.result }));
+    reader.readAsDataURL(file);
+  };
+  const handleSave = (e) => {
+    e.preventDefault();
+    if (!isAdmin) return;
+    if (editingId) {
+      setPengurus(pengurus.map((p) => (p.id === editingId ? { ...p, ...form } : p)));
+      setEditingId(null);
+      notify('Data pengurus diperbarui.');
+    } else {
+      setPengurus([...pengurus, { id: 'pg-' + Date.now(), ...form }]);
+      notify('Pengurus ditambahkan.');
+    }
+    setForm({ name: '', role: '', wa: '', photo: '' });
+  };
   return (
     <div className="space-y-4">
-      {isAdmin && <form onSubmit={(e) => { e.preventDefault(); setPengurus([...pengurus, { id: 'pg-' + Date.now(), ...form }]); setForm({ name: '', role: '', wa: '' }); notify('Pengurus ditambahkan.'); }} className="grid sm:grid-cols-4 gap-2"><input required placeholder="Nama" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs" /><input required placeholder="Jabatan" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs" /><input required placeholder="WA" value={form.wa} onChange={(e) => setForm({ ...form, wa: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs" /><button type="submit" className="rounded-full bg-[#0D9488] text-white text-xs font-semibold">+ Tambah</button></form>}
-      <div className="grid sm:grid-cols-2 gap-3">{pengurus.map((p) => <div key={p.id} className="rounded-3xl bg-white p-4 border border-[#E6DDD5] flex justify-between items-center text-xs"><div><b>{p.name}</b><p className="text-[#7A726D]">{p.role}</p></div><a href={`https://wa.me/${formatWA(p.wa)}`} target="_blank" rel="noopener noreferrer" className="text-[#0D9488] font-semibold">WA</a></div>)}</div>
+      {isAdmin && (
+        <form onSubmit={handleSave} className="rounded-3xl bg-[#F7EFE8] p-5 space-y-3">
+          <h3 className="font-bold text-sm">{editingId ? 'Edit Data Pengurus RT' : 'Tambah Pengurus RT'}</h3>
+          <div className="grid sm:grid-cols-4 gap-2.5">
+            <input required placeholder="Nama lengkap" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs border border-[#E6DDD5]" />
+            <input required placeholder="Jabatan" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs border border-[#E6DDD5]" />
+            <input required placeholder="No. WA" value={form.wa} onChange={(e) => setForm({ ...form, wa: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs border border-[#E6DDD5]" />
+            <label className="cursor-pointer rounded-2xl bg-white px-3 py-2 text-xs border border-[#E6DDD5] flex items-center justify-center gap-1.5"><Camera className="w-3.5 h-3.5 text-[#0D9488]" /><span>{form.photo ? 'Foto Siap' : 'Foto'}</span><input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" /></label>
+          </div>
+          <div className="flex gap-2">
+            <button type="submit" className="rounded-full bg-[#0D9488] text-white px-5 py-2 text-xs font-semibold">{editingId ? 'Simpan Perubahan' : '+ Tambah Pengurus'}</button>
+            {editingId && <button type="button" onClick={() => { setEditingId(null); setForm({ name: '', role: '', wa: '', photo: '' }); }} className="rounded-full bg-white px-4 py-2 text-xs font-semibold">Batal</button>}
+          </div>
+        </form>
+      )}
+      <div className="grid sm:grid-cols-2 gap-3">
+        {pengurus.map((p) => (
+          <div key={p.id} className="rounded-3xl bg-white p-4 border border-[#E6DDD5] flex justify-between items-center gap-3 text-xs">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-12 h-12 rounded-2xl bg-[#E6F4F1] overflow-hidden flex items-center justify-center shrink-0">{p.photo ? <img src={p.photo} alt={p.name} className="w-full h-full object-cover" /> : <UserCheck className="w-5 h-5 text-[#0D9488]" />}</div>
+              <div className="min-w-0"><b className="block truncate">{p.name}</b><p className="text-[#7A726D] truncate">{p.role}</p></div>
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <a href={`https://wa.me/${formatWA(p.wa)}`} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-full bg-[#E6F4F1] text-[#0D9488] font-semibold">WA</a>
+              {isAdmin && (
+                <>
+                  <button onClick={() => { setEditingId(p.id); setForm({ name: p.name, role: p.role, wa: p.wa, photo: p.photo || '' }); }} className="p-1.5 rounded-xl bg-[#F7EFE8]"><Edit3 className="w-3.5 h-3.5" /></button>
+                  <button onClick={() => setPengurus(pengurus.filter((x) => x.id !== p.id))} className="p-1.5 rounded-xl bg-rose-50 text-rose-600"><Trash2 className="w-3.5 h-3.5" /></button>
+                </>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
