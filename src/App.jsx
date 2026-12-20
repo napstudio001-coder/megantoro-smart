@@ -165,8 +165,8 @@ const DEFAULT_ANNOUNCEMENTS = [
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [splashProgress, setSplashProgress] = useState(0);
-  const [isAudioMuted, setIsAudioMuted] = useState(false);
   const welcomeAudioRef = React.useRef(null);
+  const audioStartedRef = React.useRef(false);
 
   const stopWelcomeAudio = () => {
     try {
@@ -179,11 +179,11 @@ export default function App() {
     }
   };
 
-  // Memutar murni nada pembuka /welcome.mp3 (tanpa suara orang/TTS)
-  const playWelcomeAudio = () => {
+  // Memutar murni nada pembuka /welcome.mp3 otomatis (tanpa suara orang/TTS)
+  const playWelcomeAudio = (forceReplay = false) => {
     try {
-      stopWelcomeAudio();
       if (typeof window === 'undefined') return;
+      if (!forceReplay && audioStartedRef.current) return;
 
       const audio = welcomeAudioRef.current || new Audio('/welcome.mp3');
       welcomeAudioRef.current = audio;
@@ -191,10 +191,16 @@ export default function App() {
       audio.currentTime = 0;
 
       const playPromise = audio.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {
-          // Autoplay diblokir browser HP sampai tombol Putar Ulang / Nyalakan Nada ditekan
-        });
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            audioStartedRef.current = true;
+          })
+          .catch(() => {
+            // Menunggu sentuhan pertama pengguna jika autoplay diblokir browser HP
+          });
+      } else {
+        audioStartedRef.current = true;
       }
     } catch (err) {
       console.error('Nada pembuka gagal diputar:', err);
@@ -344,9 +350,15 @@ export default function App() {
       stopWelcomeAudio();
       return;
     }
-    if (!isAudioMuted) {
-      playWelcomeAudio();
-    }
+    audioStartedRef.current = false;
+    playWelcomeAudio(false);
+
+    const handleFirstGesture = () => {
+      playWelcomeAudio(false);
+    };
+    window.addEventListener('pointerdown', handleFirstGesture, { once: true });
+    window.addEventListener('touchstart', handleFirstGesture, { once: true });
+
     const durationMs = 10000;
     const startTime = Date.now();
     const interval = setInterval(() => {
@@ -360,6 +372,8 @@ export default function App() {
     }, 100);
     return () => {
       clearInterval(interval);
+      window.removeEventListener('pointerdown', handleFirstGesture);
+      window.removeEventListener('touchstart', handleFirstGesture);
       stopWelcomeAudio();
     };
   }, [showSplash]);
@@ -492,24 +506,16 @@ export default function App() {
       }}
     >
       {showSplash && (
-        <div className="fixed inset-0 z-[100] flex flex-col items-center justify-between px-6 py-12 text-white bg-gradient-to-br from-[#2D2926] via-[#3F5E5A] to-[#0D9488] ms-splash-exit">
-          <div className="w-full flex justify-between items-center">
+        <div
+          onClick={() => playWelcomeAudio(false)}
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-between px-6 py-12 text-white bg-gradient-to-br from-[#2D2926] via-[#3F5E5A] to-[#0D9488] ms-splash-exit"
+        >
+          <div className="w-full flex justify-end">
             <button
-              onClick={() => {
-                if (isAudioMuted) {
-                  setIsAudioMuted(false);
-                  playWelcomeAudio();
-                } else {
-                  setIsAudioMuted(true);
-                  stopWelcomeAudio();
-                }
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowSplash(false);
               }}
-              className="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-medium backdrop-blur transition"
-            >
-              {isAudioMuted ? 'Nyalakan Nada' : 'Putar Ulang Nada'}
-            </button>
-            <button
-              onClick={() => setShowSplash(false)}
               className="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-medium backdrop-blur transition"
             >
               Lewati
