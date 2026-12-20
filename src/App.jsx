@@ -972,7 +972,7 @@ function DashboardView({
         </div>
       </div>
 
-      <div className="grid grid-cols-4 sm:grid-cols-2.5 md:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-4 gap-2.5">
         {tiles.map((t) => (
           <button
             key={t.id}
