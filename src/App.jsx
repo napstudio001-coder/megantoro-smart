@@ -145,10 +145,10 @@ const DEFAULT_RONDA_SCHEDULE = [
 ];
 
 const DEFAULT_ASSETS = [
-  { id: 'as-1', name: 'Tenda Terop RT', category: 'Fasilitas Umum', qty: 2, condition: 'Baik', status: 'Tersedia', ownership: 'Milik RT 01 RW 02' },
-  { id: 'as-2', name: 'Kursi Plastik Lipat', category: 'Fasilitas Umum', qty: 60, condition: 'Baik', status: 'Tersedia', ownership: 'Milik RT 01 RW 02' },
-  { id: 'as-3', name: 'Sound System Portable', category: 'Kegiatan Warga', qty: 1, condition: 'Baik', status: 'Tersedia', ownership: 'Milik RT 01 RW 02' },
-  { id: 'as-4', name: 'Alat Kebersihan & Fogging', category: 'Alat Kebersihan', qty: 4, condition: 'Rusak Ringan', status: 'Tersedia', ownership: 'Swadaya Warga' }
+  { id: 'as-1', name: 'Tenda Terop RT', category: 'Fasilitas Umum', qty: 1, condition: 'Baik', status: 'Tersedia', ownership: 'Milik RT 01 RW 02' },
+  { id: 'as-2', name: 'Meja Prasmanan', category: 'Fasilitas Umum', qty: 3, condition: 'Baik', status: 'Tersedia', ownership: 'Milik RT 01 RW 02' },
+  { id: 'as-3', name: 'Meja Plastik', category: 'Fasilitas Umum', qty: 12, condition: 'Baik', status: 'Tersedia', ownership: 'Milik RT 01 RW 02' },
+  { id: 'as-4', name: 'Taplak Meja', category: 'Fasilitas Umum', qty: 3, condition: 'Baik', status: 'Tersedia', ownership: 'Milik Rt 01 Rw 02' }
 ];
 
 const DEFAULT_ANNOUNCEMENTS = [
