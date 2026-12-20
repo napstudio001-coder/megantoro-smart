@@ -164,6 +164,10 @@ const DEFAULT_ANNOUNCEMENTS = [
 // KOMPONEN UTAMA APLIKASI
 // ============================================================================
 export default function App() {
+  // Splash / Opening Screen (sekitar 10 detik saat aplikasi dibuka)
+  const [showSplash, setShowSplash] = useState(true);
+  const [splashProgress, setSplashProgress] = useState(0);
+
   // Multi-level Auth State
   const [isAdmin, setIsAdmin] = useState(() => readStorage(STORAGE_KEYS.ADMIN_AUTH, false));
   const [showLoginModal, setShowLoginModal] = useState(false);
@@ -282,6 +286,23 @@ export default function App() {
   useEffect(() => {
     pullSheetsData(false);
   }, []);
+
+  // Timer opening 10 detik ala boot screen HP
+  useEffect(() => {
+    if (!showSplash) return;
+    const durationMs = 10000;
+    const startTime = Date.now();
+    const interval = setInterval(() => {
+      const elapsed = Date.now() - startTime;
+      const pct = Math.min(100, (elapsed / durationMs) * 100);
+      setSplashProgress(pct);
+      if (elapsed >= durationMs) {
+        clearInterval(interval);
+        setShowSplash(false);
+      }
+    }, 100);
+    return () => clearInterval(interval);
+  }, [showSplash]);
 
   // Inject Poppins Google Font
   useEffect(() => {
@@ -416,29 +437,84 @@ export default function App() {
         background: 'linear-gradient(180deg, #FAF6F2 0%, #F5EFEA 100%)'
       }}
     >
+      {/* Layar Pembuka / Opening Boot Screen (10 Detik) */}
+      {showSplash && (
+        <div className="fixed inset-0 z-[100] flex flex-col items-center justify-between px-6 py-12 text-white bg-gradient-to-br from-[#2D2926] via-[#3F5E5A] to-[#0D9488] ms-splash-exit">
+          <div className="w-full flex justify-end">
+            <button
+              onClick={() => setShowSplash(false)}
+              className="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-medium backdrop-blur transition"
+            >
+              Lewati
+            </button>
+          </div>
+
+          <div className="flex flex-col items-center text-center space-y-5 max-w-md">
+            <div className="w-28 h-28 rounded-3xl bg-white/95 p-2 shadow-[0_20px_50px_rgba(0,0,0,0.35)] flex items-center justify-center ms-logo-pulse">
+              <img
+                src="/Logo.jpg"
+                alt="Logo Kampung Megantoro Digital Smart"
+                className="w-full h-full object-cover rounded-2xl"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                }}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <p className="text-[11px] uppercase tracking-[0.22em] text-[#F3D5BD] font-semibold">
+                RT 01 RW 02 • Desa Mijen • Demak
+              </p>
+              <h1 className="text-xl sm:text-2xl font-bold leading-snug">
+                Selamat datang Di Kampung Megantoro Digital Smart
+              </h1>
+            </div>
+          </div>
+
+          <div className="w-full max-w-xs space-y-2">
+            <div className="w-full h-1.5 rounded-full bg-white/20 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-[#CFA07A] transition-[width] duration-100 ease-linear"
+                style={{ width: `${splashProgress}%` }}
+              />
+            </div>
+            <p className="text-[11px] text-center text-white/75">
+              Memuat sistem warga... {Math.max(1, Math.ceil((100 - splashProgress) / 10))}d
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed top-4 right-4 z-50 max-w-sm rounded-2xl bg-[#2D2926] text-white px-4 py-3 shadow-xl flex items-center gap-2.5 text-sm">
+        <div className="fixed top-4 right-4 z-50 max-w-sm rounded-2xl bg-[#2D2926] text-white px-4 py-3 shadow-xl flex items-center gap-2.5 text-sm animate-[fadeSlideIn_0.25s_ease-out]">
           <CheckCircle2 className="w-4 h-4 text-[#CFA07A] shrink-0" />
           <span>{toast.msg}</span>
         </div>
       )}
 
-      {/* Desktop Sidebar + Mobile Container */}
-      <div className="max-w-7xl mx-auto lg:flex lg:gap-6 lg:px-6 lg:pt-6">
-        {/* Sidebar Desktop */}
-        <aside className="hidden lg:flex lg:flex-col lg:w-64 shrink-0 gap-4">
-          <div className="rounded-3xl bg-gradient-to-br from-[#73938E] to-[#0D9488] text-white p-5 shadow-md">
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center">
-                <Shield className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h1 className="font-bold text-sm tracking-wide">MEGANTORO SMART</h1>
-                <p className="text-[11px] text-white/85">RT 01 RW 02 • Desa Mijen</p>
-              </div>
-            </div>
-            <p className="mt-3 text-[11px] text-white/80 leading-relaxed">
+      <style>{`
+        @keyframes fadeSlideIn {
+          from { opacity: 0; transform: translateY(8px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes logoBootPulse {
+          0%, 100% { transform: scale(0.96); box-shadow: 0 14px 36px rgba(0,0,0,0.28); }
+          50% { transform: scale(1.04); box-shadow: 0 22px 54px rgba(207,160,122,0.45); }
+        }
+        .ms-logo-pulse {
+          animation: logoBootPulse 2.4s ease-in-out infinite;
+        }
+        .ms-page-enter {
+          animation: fadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .ms-card-hover {
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .ms-card-hover:active {
+          transform: scale(0.97);
+        }
+      `}</style>
               Kec. Kebonagung, Kab. Demak • Kapasitas {MAX_KK} KK
             </p>
           </div>
@@ -612,7 +688,7 @@ export default function App() {
           </header>
 
           {/* KONTEN HALAMAN */}
-          <div className="px-4 sm:px-5 pt-5 space-y-5">
+          <div key={activeTab} className="px-4 sm:px-5 pt-5 space-y-5 ms-page-enter">
             {activeTab === 'dashboard' && (
               <DashboardView
                 announcements={announcements}
@@ -759,7 +835,7 @@ export default function App() {
             <button
               key={item.id}
               onClick={() => setActiveTab(item.id)}
-              className={`flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-2xl text-[11px] font-medium transition ${
+              className={`flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-2xl text-[11px] font-medium transition-all duration-200 active:scale-95 ${
                 isActive ? 'bg-[#CFA07A] text-white shadow-sm' : 'text-[#7A726D]'
               }`}
             >
@@ -972,7 +1048,7 @@ function DashboardView({
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className="relative rounded-3xl bg-[#F7EFE8] hover:bg-white p-3 sm:p-4 flex flex-col items-center justify-center gap-2 shadow-[5px_5px_12px_rgba(45,41,38,0.06),-5px_-5px_12px_rgba(255,255,255,0.85)] transition"
+                className="relative rounded-3xl bg-[#F7EFE8] hover:bg-white hover:-translate-y-0.5 p-3 sm:p-4 flex flex-col items-center justify-center gap-2 shadow-[5px_5px_12px_rgba(45,41,38,0.06),-5px_-5px_12px_rgba(255,255,255,0.85)] ms-card-hover transition"
               >
                 {item.badge && (
                   <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded-full bg-white text-[9px] font-semibold text-[#7A726D] shadow-xs">
@@ -2263,6 +2339,26 @@ function AssetsModule({ assets, setAssets, assetLoans, setAssetLoans, isAdmin, n
     notify('Peminjaman aset disetujui.');
   };
 
+  const markAssetReturned = (asset) => {
+    if (!isAdmin) return;
+    setAssets(assets.map((a) => (a.id === asset.id ? { ...a, status: 'Tersedia' } : a)));
+    setAssetLoans(
+      assetLoans.map((l) =>
+        l.assetId === asset.id && l.status === 'Disetujui'
+          ? { ...l, status: 'Dikembalikan' }
+          : l
+      )
+    );
+    notify(`${asset.name} telah dikonfirmasi dikembalikan & kembali Tersedia.`);
+  };
+
+  const returnLoan = (loan) => {
+    if (!isAdmin) return;
+    setAssetLoans(assetLoans.map((l) => (l.id === loan.id ? { ...l, status: 'Dikembalikan' } : l)));
+    setAssets(assets.map((a) => (a.id === loan.assetId ? { ...a, status: 'Tersedia' } : a)));
+    notify(`Peminjaman ${loan.assetName} dikonfirmasi telah dikembalikan.`);
+  };
+
   const saveAsset = (e) => {
     e.preventDefault();
     if (!isAdmin) return;
@@ -2335,6 +2431,16 @@ function AssetsModule({ assets, setAssets, assetLoans, setAssetLoans, isAdmin, n
             </div>
             <p className="text-[#7A726D]">{a.category} • Jumlah: {a.qty} • Kondisi: {a.condition}</p>
             <p className="text-[11px] text-[#7A726D]">Kepemilikan: {a.ownership}</p>
+            {isAdmin && a.status === 'Sedang Dipinjam' && (
+              <div className="pt-2">
+                <button
+                  onClick={() => markAssetReturned(a)}
+                  className="rounded-full bg-[#0D9488] text-white px-3.5 py-1.5 text-[11px] font-semibold"
+                >
+                  Tandai Kembali
+                </button>
+              </div>
+            )}
           </div>
         ))}
       </div>
@@ -2389,10 +2495,13 @@ function AssetsModule({ assets, setAssets, assetLoans, setAssetLoans, isAdmin, n
         <div className="rounded-3xl bg-white p-4 border border-[#E6DDD5] space-y-2 text-xs">
           <h4 className="font-bold">Riwayat Peminjaman</h4>
           {assetLoans.map((l) => (
-            <div key={l.id} className="flex items-center justify-between bg-[#FAF6F2] p-2.5 rounded-2xl">
+            <div key={l.id} className="flex flex-wrap items-center justify-between gap-2 bg-[#FAF6F2] p-2.5 rounded-2xl">
               <div><span className="font-semibold">{l.borrower}</span> pinjam {l.assetName} ({l.date}) — {l.status}</div>
-              {isAdmin && l.status !== 'Disetujui' && (
+              {isAdmin && l.status === 'Menunggu Verifikasi' && (
                 <button onClick={() => approveLoan(l)} className="text-[#0D9488] font-semibold">Setujui</button>
+              )}
+              {isAdmin && l.status === 'Disetujui' && (
+                <button onClick={() => returnLoan(l)} className="text-[#0D9488] font-semibold">Tandai Kembali</button>
               )}
             </div>
           ))}
