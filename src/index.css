@@ -1,46 +1,132 @@
 @import "tailwindcss";
-/* Nuansa dasar MEGANTORO SMART (hangat, lembut, tidak mencolok) */
+@import "tailwindcss";
+... existing code ...
+/* ============================================================================
+￼ MEGANTORO SMART — Visual Lock (Selaras IMG_1070.png)
+￼ Font, warna latar, bayangan lembut, badge 1 baris, grid 4 kolom & kapsul
+￼ ============================================================================ */
 :root {
---mg-bg: #FAF6F2;
---mg-surface: #FAF4EE;
---mg-surface-warm: #F7EFE8;
---mg-ink: #2D2926;
---mg-muted: #5C534C;
---mg-accent: #0D9488;
---mg-border: #EAE1D8;
+--bg-canvas: #f8f3ec;
+--bg-card: #fbf6f0;
+--bg-soft: #f5ede3;
+--ink-main: #252220;
+--ink-muted: #696058;
+--accent-teal: #0f9d8a;
+--accent-sand: #bd9572;
+--accent-rose: #e11d48;
+--shadow-card: 0 10px 24px -12px rgba(92, 68, 46, 0.14);
+--shadow-float: 0 14px 30px -10px rgba(45, 34, 24, 0.16);
 }
+html,
 body {
-background-color: var(--mg-bg);
-color: var(--mg-ink);
+background-color: var(--bg-canvas) !important;
+color: var(--ink-main) !important;
+font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+overflow-x: hidden;
 }
-/* Kartu tile menu agar tetap proporsional & tidak melebar/tinggi */
-.mg-tile-grid {
-display: grid;
-grid-template-columns: repeat(4, minmax(0, 1fr));
-gap: 0.625rem;
+/* Rapikan judul menu 4 kolom */
+.grid.grid-cols-4 button > span:last-child {
+font-size: 11px !important;
+font-weight: 700 !important;
+line-height: 1.2 !important;
+letter-spacing: -0.01em;
+color: var(--ink-main) !important;
+word-break: keep-all;
 }
-.mg-tile-card {
+/* Kartu tile 4 kolom (baris 1 & 2) */
+.grid.grid-cols-4 > button {
+background-color: var(--bg-card) !important;
+border-radius: 22px !important;
+box-shadow: var(--shadow-card) !important;
+border: 1px solid rgba(255, 255, 255, 0.85) !important;
 position: relative;
-border-radius: 1.5rem;
-background-color: var(--mg-surface);
-border: 1px solid rgba(255, 255, 255, 0.85);
-box-shadow: 0 6px 18px rgba(45, 41, 38, 0.04);
-padding: 0.875rem 0.5rem;
-transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
-.mg-tile-card:hover {
-background-color: #FFFFFF;
-box-shadow: 0 10px 24px rgba(45, 41, 38, 0.07);
+/* Badge pojok kanan atas: 1 baris, tidak pecah ke 2 baris /
+.grid.grid-cols-4 > button > span[class="rounded-full"],
+.grid.grid-cols-4 > button span[class*="badge"] {
+white-space: nowrap !important;
+word-break: keep-all !important;
+font-size: 10px !important;
+font-weight: 700 !important;
+line-height: 1.1 !important;
+padding: 3px 8px !important;
+background-color: #ffffff !important;
+color: #4b5563 !important;
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
 }
-.mg-tile-badge {
-position: absolute;
-top: -0.375rem;
-right: 0.375rem;
-border-radius: 9999px;
-background-color: #FFFFFF;
-border: 1px solid var(--mg-border);
-padding: 0.125rem 0.5rem;
-font-size: 10px;
-font-weight: 700;
-color: #4B5563;
+/* Kotak ikon per fitur (selaras IMG_1070.png) */
+.grid.grid-cols-4 > button:nth-child(1) > div:first-of-type {
+background-color: #dff2ef !important;
+color: #0f9d8a !important;
+}
+.grid.grid-cols-4 > button:nth-child(2) > div:first-of-type {
+background-color: #f6e5d4 !important;
+color: #c47b3e !important;
+}
+.grid.grid-cols-4 > button:nth-child(3) > div:first-of-type {
+background-color: #dff2ef !important;
+color: #0f9d8a !important;
+}
+.grid.grid-cols-4 > button:nth-child(4) > div:first-of-type {
+background-color: #f7ead9 !important;
+color: #c88a4b !important;
+}
+.grid.grid-cols-4 > button:nth-child(5) > div:first-of-type {
+background-color: #f8e6dc !important;
+color: #c9764d !important;
+}
+.grid.grid-cols-4 > button:nth-child(6) > div:first-of-type {
+background-color: #e1f2ee !important;
+color: #169484 !important;
+}
+.grid.grid-cols-4 > button:nth-child(7) > div:first-of-type {
+background-color: #f7e8e1 !important;
+color: #c27b63 !important;
+}
+.grid.grid-cols-4 > button:nth-child(8) > div:first-of-type {
+background-color: #dcf1ee !important;
+color: #0e9384 !important;
+}
+/* Baris kapsul 3 kolom (Galeri, Pengurus, Panic) */
+.grid.grid-cols-3 > button {
+background-color: var(--bg-card) !important;
+border-radius: 20px !important;
+box-shadow: var(--shadow-card) !important;
+border: 1px solid rgba(255, 255, 255, 0.85) !important;
+}
+.grid.grid-cols-3 > button:nth-child(1) > div:first-child {
+background-color: #dff2ef !important;
+color: #0f9d8a !important;
+}
+.grid.grid-cols-3 > button:nth-child(2) > div:first-child {
+background-color: #f7ead9 !important;
+color: #c4874b !important;
+}
+.grid.grid-cols-3 > button:nth-child(3) > div:first-child {
+background-color: #fde4ec !important;
+color: #e11d48 !important;
+}
+/* Bottom navigation mengambang seperti screenshot */
+nav.fixed.bottom-0,
+.fixed.bottom-0 nav,
+footer.fixed.bottom-0 {
+background-color: rgba(251, 246, 240, 0.96) !important;
+backdrop-filter: blur(14px);
+box-shadow: var(--shadow-float) !important;
+border-top: 1px solid rgba(230, 221, 213, 0.8) !important;
+}
+nav [aria-current="page"],
+footer [aria-current="page"],
+.fixed.bottom-0 button[aria-pressed="true"],
+.fixed.bottom-0 button[class*="bg-[#"] {
+background-color: var(--accent-sand) !important;
+color: #ffffff !important;
+border-radius: 18px !important;
+}
+/* Ruang aman bawah agar konten/tombol tidak tertutup bottom nav */
+main,
+#root > div {
+padding-bottom: 96px;
 }
