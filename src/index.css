@@ -1,8 +1,6 @@
 @import "tailwindcss";
 /* ============================================================================
-￼ MEGANTORO SMART — Visual Theme Inspired by IMG_0953.jpeg
-￼ Warm peach-sand gradients, airy ivory cards, editorial serif/sans balance,
-￼ 4-column quick tiles, 3-column showcase strip, and floating bottom dock.
+￼ MEGANTORO SMART — Visual Theme Inspired by IMG_0953.jpeg & IMG_1070.jpeg
 ￼ ============================================================================ */
 :root {
 --bg-canvas: #faf5f0;
@@ -30,18 +28,16 @@ font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "S
 -webkit-font-smoothing: antialiased;
 overflow-x: hidden;
 }
-/* Judul utama bernuansa editorial seperti referensi */
 h1,
 h2.font-extrabold,
 h2.font-bold {
 letter-spacing: -0.02em;
 }
-/* Kartu & panel utama */
 .rounded-3xl {
 border-color: var(--border-hairline) !important;
 box-shadow: var(--shadow-soft);
 }
-/* Grid 4 kolom: kartu tinggi lembut bernuansa krem-peach */
+/* Grid 4 kolom: kartu lembut */
 .grid.grid-cols-4 {
 gap: 10px !important;
 }
@@ -72,16 +68,30 @@ color: #5b4d42 !important;
 border: 1px solid rgba(198, 145, 104, 0.25) !important;
 box-shadow: 0 4px 10px rgba(90, 62, 38, 0.08) !important;
 }
-/* Ikon kotak di dalam tile 4 kolom */
+/* Default ikon tile 4 kolom (krem/bronze: Jimpitan, E-Surat, M-Food, Aduan) */
 .grid.grid-cols-4 > button > div:first-of-type {
-background: linear-gradient(135deg, #f6e6d8 0%, #ead2be 100%) !important;
-color: var(--accent-bronze-deep) !important;
-border-radius: 16px !important;
+background: #f5ece3 !important;
+color: #b5845b !important;
+border-radius: 18px !important;
 }
+.grid.grid-cols-4 > button > div:first-of-type svg {
+color: #b5845b !important;
+stroke: #b5845b !important;
+}
+/* Tile Teal (1: Data KK, 3: Buku Kas, 6: Jadwal Ronda, 8: Aset RT) */
+.grid.grid-cols-4 > button:nth-child(1) > div:first-of-type,
 .grid.grid-cols-4 > button:nth-child(3) > div:first-of-type,
-.grid.grid-cols-4 > button:nth-child(6) > div:first-of-type {
-background: linear-gradient(135deg, #e5f3f0 0%, #cfe8e2 100%) !important;
-color: var(--accent-teal) !important;
+.grid.grid-cols-4 > button:nth-child(6) > div:first-of-type,
+.grid.grid-cols-4 > button:nth-child(8) > div:first-of-type {
+background: #e1f3ef !important;
+color: #0d9488 !important;
+}
+.grid.grid-cols-4 > button:nth-child(1) > div:first-of-type svg,
+.grid.grid-cols-4 > button:nth-child(3) > div:first-of-type svg,
+.grid.grid-cols-4 > button:nth-child(6) > div:first-of-type svg,
+.grid.grid-cols-4 > button:nth-child(8) > div:first-of-type svg {
+color: #0d9488 !important;
+stroke: #0d9488 !important;
 }
 /* Baris kapsul 3 kolom */
 .grid.grid-cols-3 > button {
@@ -90,9 +100,32 @@ border: 1px solid rgba(198, 145, 104, 0.18) !important;
 border-radius: 20px !important;
 box-shadow: 0 10px 22px -14px rgba(112, 78, 50, 0.16) !important;
 }
+/* Kapsul 1: Galeri (Teal) */
+.grid.grid-cols-3 > button:nth-child(1) > div:first-child {
+background: #e1f3ef !important;
+color: #0d9488 !important;
+}
+.grid.grid-cols-3 > button:nth-child(1) > div:first-child svg {
+color: #0d9488 !important;
+stroke: #0d9488 !important;
+}
+/* Kapsul 2: Pengurus (Bronze) */
+.grid.grid-cols-3 > button:nth-child(2) > div:first-child {
+background: #f5ece3 !important;
+color: #b5845b !important;
+}
+.grid.grid-cols-3 > button:nth-child(2) > div:first-child svg {
+color: #b5845b !important;
+stroke: #b5845b !important;
+}
+/* Kapsul 3: Panic (Rose) */
 .grid.grid-cols-3 > button:last-child > div:first-child {
 background: #fde5ec !important;
 color: var(--accent-rose) !important;
+}
+.grid.grid-cols-3 > button:last-child > div:first-child svg {
+color: var(--accent-rose) !important;
+stroke: var(--accent-rose) !important;
 }
 /* Tombol gradien bronze-peach ala referensi /
 button[class="bg-[#24211E]"],
