@@ -1,1 +1,46 @@
-   @import "tailwindcss";
+@import "tailwindcss";
+/* Nuansa dasar MEGANTORO SMART (hangat, lembut, tidak mencolok) */
+:root {
+--mg-bg: #FAF6F2;
+--mg-surface: #FAF4EE;
+--mg-surface-warm: #F7EFE8;
+--mg-ink: #2D2926;
+--mg-muted: #5C534C;
+--mg-accent: #0D9488;
+--mg-border: #EAE1D8;
+}
+body {
+background-color: var(--mg-bg);
+color: var(--mg-ink);
+}
+/* Kartu tile menu agar tetap proporsional & tidak melebar/tinggi */
+.mg-tile-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 0.625rem;
+}
+.mg-tile-card {
+position: relative;
+border-radius: 1.5rem;
+background-color: var(--mg-surface);
+border: 1px solid rgba(255, 255, 255, 0.85);
+box-shadow: 0 6px 18px rgba(45, 41, 38, 0.04);
+padding: 0.875rem 0.5rem;
+transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.mg-tile-card:hover {
+background-color: #FFFFFF;
+box-shadow: 0 10px 24px rgba(45, 41, 38, 0.07);
+}
+.mg-tile-badge {
+position: absolute;
+top: -0.375rem;
+right: 0.375rem;
+border-radius: 9999px;
+background-color: #FFFFFF;
+border: 1px solid var(--mg-border);
+padding: 0.125rem 0.5rem;
+font-size: 10px;
+font-weight: 700;
+color: #4B5563;
+}
