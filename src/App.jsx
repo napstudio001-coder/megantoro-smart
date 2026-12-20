@@ -515,6 +515,22 @@ export default function App() {
           transform: scale(0.97);
         }
       `}</style>
+
+      {/* Container Utama Responsif */}
+      <div className="max-w-7xl mx-auto lg:flex lg:gap-6 lg:px-6 lg:pt-6">
+        {/* Sidebar Desktop */}
+        <aside className="hidden lg:flex lg:flex-col w-64 shrink-0 space-y-4">
+          <div className="rounded-3xl bg-[#F7EFE8] p-5 shadow-[6px_6px_14px_rgba(45,41,38,0.06),-6px_-6px_14px_rgba(255,255,255,0.85)]">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-[#0D9488] text-white flex items-center justify-center shrink-0">
+                <Shield className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="font-bold text-sm truncate">MEGANTORO SMART</h2>
+                <p className="text-[11px] text-[#7A726D] truncate">RT 01 RW 02 • Desa Mijen</p>
+              </div>
+            </div>
+            <p className="text-[10px] text-[#7A726D] mt-3 leading-relaxed">
               Kec. Kebonagung, Kab. Demak • Kapasitas {MAX_KK} KK
             </p>
           </div>
