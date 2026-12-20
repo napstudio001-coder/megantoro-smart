@@ -145,10 +145,10 @@ const DEFAULT_RONDA_SCHEDULE = [
 ];
 
 const DEFAULT_ASSETS = [
-  { id: 'as-1', name: 'Tenda Terop RT', category: 'Fasilitas Umum', qty: 1, condition: 'Baik', status: 'Tersedia', ownership: 'Milik RT 01 RW 02' },
-  { id: 'as-2', name: 'Meja Prasmanan', category: 'Fasilitas Umum', qty: 3, condition: 'Baik', status: 'Tersedia', ownership: 'Milik RT 01 RW 02' },
-  { id: 'as-3', name: 'Meja Plastik', category: 'Fasilitas Umum', qty: 12, condition: 'Baik', status: 'Tersedia', ownership: 'Milik RT 01 RW 02' },
-  { id: 'as-4', name: 'Taplak Meja', category: 'Fasilitas Umum', qty: 3, condition: 'Baik', status: 'Tersedia', ownership: 'Milik Rt 01 Rw 02' }
+  { id: 'as-1', name: 'Tenda Terop RT', category: 'Fasilitas Umum', qty: 2, condition: 'Baik', status: 'Tersedia', ownership: 'Milik RT 01 RW 02' },
+  { id: 'as-2', name: 'Kursi Plastik Lipat', category: 'Fasilitas Umum', qty: 60, condition: 'Baik', status: 'Tersedia', ownership: 'Milik RT 01 RW 02' },
+  { id: 'as-3', name: 'Sound System Portable', category: 'Kegiatan Warga', qty: 1, condition: 'Baik', status: 'Tersedia', ownership: 'Milik RT 01 RW 02' },
+  { id: 'as-4', name: 'Alat Kebersihan & Fogging', category: 'Alat Kebersihan', qty: 4, condition: 'Rusak Ringan', status: 'Tersedia', ownership: 'Swadaya Warga' }
 ];
 
 const DEFAULT_ANNOUNCEMENTS = [
@@ -2242,6 +2242,7 @@ function RondaModule({ rondaSchedule, setRondaSchedule, rondaLogs, setRondaLogs,
 // ============================================================================
 function AssetsModule({ assets, setAssets, assetLoans, setAssetLoans, isAdmin, notify }) {
   const [loanForm, setLoanForm] = useState({ assetId: assets[0]?.id || '', borrower: '', date: '', purpose: '' });
+  const [editingAssetId, setEditingAssetId] = useState(null);
   const [newAsset, setNewAsset] = useState({ name: '', category: 'Fasilitas Umum', qty: 1, condition: 'Baik', ownership: 'Milik RT 01 RW 02' });
 
   const submitLoan = (e) => {
@@ -2262,12 +2263,43 @@ function AssetsModule({ assets, setAssets, assetLoans, setAssetLoans, isAdmin, n
     notify('Peminjaman aset disetujui.');
   };
 
-  const addAsset = (e) => {
+  const saveAsset = (e) => {
     e.preventDefault();
     if (!isAdmin) return;
-    setAssets([...assets, { id: 'as-' + Date.now(), ...newAsset, qty: Number(newAsset.qty), status: 'Tersedia' }]);
+    if (editingAssetId) {
+      setAssets(
+        assets.map((a) =>
+          a.id === editingAssetId ? { ...a, ...newAsset, qty: Number(newAsset.qty) } : a
+        )
+      );
+      setEditingAssetId(null);
+      notify('Data aset RT berhasil diperbarui.');
+    } else {
+      setAssets([...assets, { id: 'as-' + Date.now(), ...newAsset, qty: Number(newAsset.qty), status: 'Tersedia' }]);
+      notify('Aset RT ditambahkan.');
+    }
     setNewAsset({ name: '', category: 'Fasilitas Umum', qty: 1, condition: 'Baik', ownership: 'Milik RT 01 RW 02' });
-    notify('Aset RT ditambahkan.');
+  };
+
+  const startEditAsset = (asset) => {
+    setEditingAssetId(asset.id);
+    setNewAsset({
+      name: asset.name,
+      category: asset.category,
+      qty: asset.qty,
+      condition: asset.condition,
+      ownership: asset.ownership || 'Milik RT 01 RW 02'
+    });
+  };
+
+  const deleteAsset = (id) => {
+    if (!isAdmin) return;
+    setAssets(assets.filter((a) => a.id !== id));
+    if (editingAssetId === id) {
+      setEditingAssetId(null);
+      setNewAsset({ name: '', category: 'Fasilitas Umum', qty: 1, condition: 'Baik', ownership: 'Milik RT 01 RW 02' });
+    }
+    notify('Aset RT berhasil dihapus.');
   };
 
   return (
@@ -2275,11 +2307,31 @@ function AssetsModule({ assets, setAssets, assetLoans, setAssetLoans, isAdmin, n
       <div className="grid sm:grid-cols-2 gap-3">
         {assets.map((a) => (
           <div key={a.id} className="rounded-3xl bg-white p-4 border border-[#E6DDD5] text-xs space-y-1">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <span className="font-bold text-sm">{a.name}</span>
-              <span className={`px-2 py-0.5 rounded-full font-semibold ${a.status === 'Tersedia' ? 'bg-[#E6F4F1] text-[#0D9488]' : 'bg-[#F8ECE2] text-[#C6936B]'}`}>
-                {a.status}
-              </span>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span className={`px-2 py-0.5 rounded-full font-semibold ${a.status === 'Tersedia' ? 'bg-[#E6F4F1] text-[#0D9488]' : 'bg-[#F8ECE2] text-[#C6936B]'}`}>
+                  {a.status}
+                </span>
+                {isAdmin && (
+                  <>
+                    <button
+                      onClick={() => startEditAsset(a)}
+                      className="p-1.5 rounded-xl bg-[#F7EFE8] text-[#2D2926]"
+                      title="Edit Aset"
+                    >
+                      <Edit3 className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      onClick={() => deleteAsset(a.id)}
+                      className="p-1.5 rounded-xl bg-rose-50 text-rose-600"
+                      title="Hapus Aset"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </>
+                )}
+              </div>
             </div>
             <p className="text-[#7A726D]">{a.category} • Jumlah: {a.qty} • Kondisi: {a.condition}</p>
             <p className="text-[11px] text-[#7A726D]">Kepemilikan: {a.ownership}</p>
@@ -2288,16 +2340,35 @@ function AssetsModule({ assets, setAssets, assetLoans, setAssetLoans, isAdmin, n
       </div>
 
       {isAdmin && (
-        <form onSubmit={addAsset} className="rounded-3xl bg-[#F7EFE8] p-4 grid sm:grid-cols-5 gap-2">
-          <input required placeholder="Nama aset" value={newAsset.name} onChange={(e) => setNewAsset({ ...newAsset, name: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs" />
-          <input required placeholder="Kategori" value={newAsset.category} onChange={(e) => setNewAsset({ ...newAsset, category: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs" />
-          <input type="number" required value={newAsset.qty} onChange={(e) => setNewAsset({ ...newAsset, qty: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs" />
-          <select value={newAsset.condition} onChange={(e) => setNewAsset({ ...newAsset, condition: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs">
-            <option>Baik</option>
-            <option>Rusak Ringan</option>
-            <option>Rusak Berat</option>
-          </select>
-          <button type="submit" className="rounded-full bg-[#CFA07A] text-white text-xs font-semibold">+ Aset</button>
+        <form onSubmit={saveAsset} className="rounded-3xl bg-[#F7EFE8] p-4 space-y-2.5">
+          <p className="text-xs font-bold">{editingAssetId ? 'Edit Data Aset RT' : 'Tambah Aset RT Baru'}</p>
+          <div className="grid sm:grid-cols-5 gap-2">
+            <input required placeholder="Nama aset" value={newAsset.name} onChange={(e) => setNewAsset({ ...newAsset, name: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs" />
+            <input required placeholder="Kategori" value={newAsset.category} onChange={(e) => setNewAsset({ ...newAsset, category: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs" />
+            <input type="number" required value={newAsset.qty} onChange={(e) => setNewAsset({ ...newAsset, qty: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs" />
+            <select value={newAsset.condition} onChange={(e) => setNewAsset({ ...newAsset, condition: e.target.value })} className="rounded-2xl bg-white px-3 py-2 text-xs">
+              <option>Baik</option>
+              <option>Rusak Ringan</option>
+              <option>Rusak Berat</option>
+            </select>
+            <div className="flex gap-1.5">
+              <button type="submit" className="flex-1 rounded-full bg-[#CFA07A] text-white text-xs font-semibold py-2">
+                {editingAssetId ? 'Simpan' : '+ Aset'}
+              </button>
+              {editingAssetId && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditingAssetId(null);
+                    setNewAsset({ name: '', category: 'Fasilitas Umum', qty: 1, condition: 'Baik', ownership: 'Milik RT 01 RW 02' });
+                  }}
+                  className="rounded-full bg-white px-3 text-xs font-semibold"
+                >
+                  Batal
+                </button>
+              )}
+            </div>
+          </div>
         </form>
       )}
 
