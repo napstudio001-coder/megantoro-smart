@@ -167,6 +167,24 @@ export default function App() {
   // Splash / Opening Screen (sekitar 10 detik saat aplikasi dibuka)
   const [showSplash, setShowSplash] = useState(true);
   const [splashProgress, setSplashProgress] = useState(0);
+  const [isAudioMuted, setIsAudioMuted] = useState(false);
+
+  // Fungsi memutar audio sapaan (Web Speech API - Bahasa Indonesia)
+  const playWelcomeAudio = () => {
+    try {
+      if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(
+        'Selamat datang di Kampung Megantoro Digital Smart'
+      );
+      utterance.lang = 'id-ID';
+      utterance.rate = 0.92;
+      utterance.pitch = 1.0;
+      window.speechSynthesis.speak(utterance);
+    } catch (err) {
+      console.error('Audio sapaan gagal diputar:', err);
+    }
+  };
 
   // Multi-level Auth State
   const [isAdmin, setIsAdmin] = useState(() => readStorage(STORAGE_KEYS.ADMIN_AUTH, false));
@@ -289,7 +307,15 @@ export default function App() {
 
   // Timer opening 10 detik ala boot screen HP
   useEffect(() => {
-    if (!showSplash) return;
+    if (!showSplash) {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      return;
+    }
+    if (!isAudioMuted) {
+      playWelcomeAudio();
+    }
     const durationMs = 10000;
     const startTime = Date.now();
     const interval = setInterval(() => {
@@ -301,7 +327,12 @@ export default function App() {
         setShowSplash(false);
       }
     }, 100);
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
   }, [showSplash]);
 
   // Inject Poppins Google Font
@@ -440,7 +471,23 @@ export default function App() {
       {/* Layar Pembuka / Opening Boot Screen (10 Detik) */}
       {showSplash && (
         <div className="fixed inset-0 z-[100] flex flex-col items-center justify-between px-6 py-12 text-white bg-gradient-to-br from-[#2D2926] via-[#3F5E5A] to-[#0D9488] ms-splash-exit">
-          <div className="w-full flex justify-end">
+          <div className="w-full flex justify-between items-center">
+            <button
+              onClick={() => {
+                if (isAudioMuted) {
+                  setIsAudioMuted(false);
+                  playWelcomeAudio();
+                } else {
+                  setIsAudioMuted(true);
+                  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                  }
+                }
+              }}
+              className="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-medium backdrop-blur transition"
+            >
+              {isAudioMuted ? 'Nyalakan Suara' : 'Putar Ulang Suara'}
+            </button>
             <button
               onClick={() => setShowSplash(false)}
               className="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-medium backdrop-blur transition"
