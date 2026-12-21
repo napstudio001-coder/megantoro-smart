@@ -2219,7 +2219,7 @@ const cartTotal = useMemo(
               <button
   type="button"
   onClick={() => addToCart(p)}
-  className="ml-auto shrink-0 rounded-full bg-[#E6F4F1] text-[#0D9488] px-3 py-1.5 text-xs font-bold border border-[#0D9488]/20 active:scale-95 transition"
+  className="shrink-0 rounded-full bg-[#E6F4F1] text-[#0D9488] px-3 py-1.5 text-xs font-bold border border-[#0D9488]/20 active:scale-95 transition"
 >
   + Keranjang
 </button>
@@ -2310,19 +2310,19 @@ className="w-7 h-7 rounded-full bg-[#0D9488] text-white font-bold"
             placeholder="Nama Pelanggan"
             value={orderForm.customer}
             onChange={(e) => setOrderForm({ ...orderForm, customer: e.target.value })}
-            className="rounded-2xl bg-[#FAF6F2] px-3 py-2 text-xs border border-[#E6DDD5]"
+            className="rounded-2xl bg-[#FAF6F2] px-3 py-2 text-xs border border-[#E6DDD5] w-full min-w-0 box-border"
           />
           <input
             required
             placeholder="Alamat / Blok"
             value={orderForm.address}
             onChange={(e) => setOrderForm({ ...orderForm, address: e.target.value })}
-            className="rounded-2xl bg-[#FAF6F2] px-3 py-2 text-xs border border-[#E6DDD5]"
+            className="rounded-2xl bg-[#FAF6F2] px-3 py-2 text-xs border border-[#E6DDD5] w-full min-w-0 box-border"
           />
           <select
             value={orderForm.payment}
             onChange={(e) => setOrderForm({ ...orderForm, payment: e.target.value })}
-            className="rounded-2xl bg-[#FAF6F2] px-3 py-2 text-xs border border-[#E6DDD5]"
+            className="rounded-2xl bg-[#FAF6F2] px-3 py-2 text-xs border border-[#E6DDD5] w-full min-w-0 box-border"
           >
             <option>Cash</option>
             <option>Transfer</option>
@@ -2330,7 +2330,7 @@ className="w-7 h-7 rounded-full bg-[#0D9488] text-white font-bold"
           <select
             value={orderForm.delivery}
             onChange={(e) => setOrderForm({ ...orderForm, delivery: e.target.value })}
-            className="rounded-2xl bg-[#FAF6F2] px-3 py-2 text-xs border border-[#E6DDD5]"
+            className="rounded-2xl bg-[#FAF6F2] px-3 py-2 text-xs border border-[#E6DDD5] w-full min-w-0 box-border"
           >
             <option>Diantar</option>
             <option>Diambil di Gerai</option>
