@@ -2023,6 +2023,35 @@ function MFoodModule({ stores, setStores, isAdmin, notify }) {
     delivery: 'Diantar'
   });
   const [reviewForm, setReviewForm] = useState({ rating: 5, comment: '' });
+const [cart, setCart] = useState([]);
+
+const addToCart = (product) => {
+  setCart((prev) => {
+    const existing = prev.find((item) => item.id === product.id);
+    if (existing) {
+      return prev.map((item) =>
+        item.id === product.id ? { ...item, qty: item.qty + 1 } : item
+      );
+    }
+    return [...prev, { ...product, qty: 1 }];
+  });
+  notify?.(`${product.name} ditambahkan ke keranjang.`);
+};
+
+const updateCartQty = (productId, delta) => {
+  setCart((prev) =>
+    prev
+      .map((item) =>
+        item.id === productId ? { ...item, qty: item.qty + delta } : item
+      )
+      .filter((item) => item.qty > 0)
+  );
+};
+
+const cartTotal = useMemo(
+  () => cart.reduce((sum, item) => sum + Number(item.price || 0) * item.qty, 0),
+  [cart]
+);
 
   const activeStore = stores.find((s) => s.id === activeStoreId) || null;
 
