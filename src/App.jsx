@@ -2304,11 +2304,7 @@ className="w-7 h-7 rounded-full bg-[#0D9488] text-white font-bold"
 </div>
 )}
 </div>
-<input
-required
-placeholder="Nama Pelanggan"
-value={orderForm.customer}
-// ... existing code ...
+
           <input
             required
             placeholder="Nama Pelanggan"
