@@ -460,54 +460,6 @@ const uploadToSheets = async () => {
     notify('Gagal upload ke Supabase; data lokal tetap aman.');
   }
 };
-    }
-  };
-
-  const uploadToSheets = async () => {
-    if (!isAdmin) return notify('Khusus Admin.');
-    if (!GAS_URL) {
-      notify('Belum ada VITE_GAS_URL; data tetap tersimpan di perangkat.');
-      return;
-    }
-    setSyncState('syncing');
-    try {
-      const res = await fetch(GAS_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'syncAll',
-          payload: {
-            kk: kkList,
-            kkRequests,
-            surat: suratList,
-            jimpitanMap,
-            kas: kasList,
-            stores,
-            aduan: aduanList,
-            rondaSchedule: ronda,
-            rondaLogs,
-            assets,
-            assetLoans,
-            gallery,
-            pengurus,
-            panicLogs,
-            announcements
-          }
-        })
-      });
-      const json = await res.json();
-      if (json?.ok) {
-        setSyncState('synced');
-        notify('Seluruh data berhasil diupload ke Google Sheets.');
-      } else {
-        setSyncState('error');
-        notify('Gagal upload ke Google Sheets.');
-      }
-    } catch {
-      setSyncState('error');
-      notify('Kesalahan jaringan saat upload ke Sheets.');
-    }
-  };
 
   const monthKey = new Date().toISOString().slice(0, 7);
 
