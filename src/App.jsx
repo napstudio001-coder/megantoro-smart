@@ -2204,6 +2204,13 @@ const cartTotal = useMemo(
                 <b>{p.name}</b>
                 <p className="text-[#0D9488] font-bold">{idr(p.price)}</p>
               </div>
+              <button
+  type="button"
+  onClick={() => addToCart(p)}
+  className="ml-auto shrink-0 rounded-full bg-[#E6F4F1] text-[#0D9488] px-3 py-1.5 text-xs font-bold border border-[#0D9488]/20 active:scale-95 transition"
+>
+  + Keranjang
+</button>
               {isAdmin && (
                 <button
                   type="button"
@@ -2227,24 +2234,69 @@ const cartTotal = useMemo(
 
         <form onSubmit={checkoutWA} className="rounded-3xl bg-white border border-[#E6DDD5] p-4 grid sm:grid-cols-2 gap-2">
           <h3 className="sm:col-span-2 font-bold text-sm">Pesan & Checkout WA</h3>
-          <select
-            value={orderForm.productId}
-            onChange={(e) => setOrderForm({ ...orderForm, productId: e.target.value })}
-            className="rounded-2xl bg-[#FAF6F2] px-3 py-2 text-xs border border-[#E6DDD5]"
-          >
-            {(activeStore.products || []).map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name} - {idr(p.price)}
-              </option>
-            ))}
-          </select>
-          <input
-            type="number"
-            min={1}
-            value={orderForm.qty}
-            onChange={(e) => setOrderForm({ ...orderForm, qty: e.target.value })}
-            className="rounded-2xl bg-[#FAF6F2] px-3 py-2 text-xs border border-[#E6DDD5]"
-          />
+<div className="sm:col-span-2 space-y-2">
+<div className="flex items-center justify-between">
+<span className="text-xs font-bold text-[#2D2926]">
+Keranjang Belanja ({cart.reduce((a, b) => a + b.qty, 0)} item)
+</span>
+{cart.length > 0 && (
+<button
+type="button"
+onClick={() => setCart([])}
+className="text-[11px] text-rose-600 font-semibold"
+>
+Kosongkan
+</button>
+)}
+</div>
+{cart.length === 0 ? (
+<p className="text-xs text-[#7A726D] bg-[#FAF6F2] p-3 rounded-2xl text-center">
+Belum ada produk dipilih. Tekan <b>+ Keranjang</b> pada menu di atas.
+</p>
+) : (
+<div className="space-y-2">
+{cart.map((item) => (
+<div
+key={item.id}
+className="flex items-center justify-between gap-2 bg-[#FAF6F2] p-2.5 rounded-2xl text-xs"
+>
+<div className="min-w-0">
+<p className="font-bold text-[#2D2926] truncate">{item.name}</p>
+<p className="text-[11px] text-[#0D9488] font-semibold">
+{idr(item.price)} x {item.qty} = {idr(item.price * item.qty)}
+</p>
+</div>
+<div className="flex items-center gap-1.5 shrink-0">
+<button
+type="button"
+onClick={() => updateCartQty(item.id, -1)}
+className="w-7 h-7 rounded-full bg-white border border-[#E6DDD5] font-bold text-[#2D2926]"
+>
+-
+</button>
+<span className="w-5 text-center font-bold">{item.qty}</span>
+<button
+type="button"
+onClick={() => updateCartQty(item.id, 1)}
+className="w-7 h-7 rounded-full bg-[#0D9488] text-white font-bold"
+>
++
+</button>
+</div>
+</div>
+))}
+<div className="flex justify-between items-center pt-2 px-1 border-t border-[#E6DDD5] text-sm font-bold">
+<span>Total</span>
+<span className="text-[#0D9488]">{idr(cartTotal)}</span>
+</div>
+</div>
+)}
+</div>
+<input
+required
+placeholder="Nama Pelanggan"
+value={orderForm.customer}
+// ... existing code ...
           <input
             required
             placeholder="Nama Pelanggan"
