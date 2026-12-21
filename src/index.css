@@ -190,7 +190,6 @@ text-overflow: ellipsis !important;
 max-width: 100% !important;
 }
 /* Default ikon tile 4 kolom (krem/bronze: Jimpitan, E-Surat, M-Food, Aduan) /
-// ... existing code ...
 / Bottom navigation mengambang */
 nav.fixed.bottom-0,
 .fixed.bottom-0 nav,
@@ -212,4 +211,34 @@ border-radius: 18px !important;
 main,
 #root > div {
 padding-bottom: 120px;
+}
+// ... existing code ...
+/* Default ikon tile 4 kolom (krem/bronze
+/* Bottom navigation mengambang */
+nav.fixed.bottom-0,
+// ... existing code ...
+main,
+#root > div {
+padding-bottom: 120px;
+}
+@keyframes logoWave {
+0%, 100% {
+transform: translateY(0px) rotate(0deg) scale(1);
+}
+25% {
+transform: translateY(-7px) rotate(-1.6deg) scale(1.02);
+}
+50% {
+transform: translateY(2px) rotate(0deg) scale(0.99);
+}
+75% {
+transform: translateY(-5px) rotate(1.6deg) scale(1.015);
+}
+}
+.splash-logo-wave,
+img[alt*="Logo"],
+img[src*="Logo.jpg"] {
+animation: logoWave 3.2s ease-in-out infinite !important;
+transform-origin: center center;
+will-change: transform;
 }
