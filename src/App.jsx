@@ -2116,7 +2116,6 @@ const cartTotal = useMemo(
     const phone = String(activeStore.wa || '').replace(/\D/g, '').replace(/^0/, '62');
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
   };
-// ... existing code ...
 
   const addReview = (e) => {
     e.preventDefault();
