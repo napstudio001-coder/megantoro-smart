@@ -152,5 +152,64 @@ border-radius: 18px !important;
 }
 main,
 #root > div {
-padding-bottom: 100px;
+padding-bottom: 120px;
+}
+/* Badge 1 baris di pojok atas tile /
+.grid.grid-cols-4 > button > span[class="rounded-full"],
+.grid.grid-cols-4 > button span[class*="badge"],
+.grid.grid-cols-4 > button > span:not(:last-child) {
+position: absolute !important;
+top: 8px !important;
+right: 8px !important;
+left: auto !important;
+display: inline-flex !important;
+align-items: center !important;
+width: fit-content !important;
+max-width: calc(100% - 16px) !important;
+white-space: nowrap !important;
+overflow: hidden !important;
+text-overflow: ellipsis !important;
+word-break: keep-all !important;
+line-height: 1.15 !important;
+font-size: 9.5px !important;
+font-weight: 700 !important;
+padding: 3px 7px !important;
+border-radius: 999px !important;
+background: rgba(255, 255, 255, 0.96) !important;
+color: #4f5866 !important;
+border: 1px solid rgba(198, 145, 104, 0.25) !important;
+box-shadow: 0 4px 10px rgba(90, 62, 38, 0.08) !important;
+z-index: 2 !important;
+}
+/* Rapikan teks label bawah tile agar tidak terpotong aneh */
+.grid.grid-cols-4 > button > span:last-child,
+.grid.grid-cols-4 > button > p {
+white-space: nowrap !important;
+overflow: hidden !important;
+text-overflow: ellipsis !important;
+max-width: 100% !important;
+}
+/* Default ikon tile 4 kolom (krem/bronze: Jimpitan, E-Surat, M-Food, Aduan) /
+// ... existing code ...
+/ Bottom navigation mengambang */
+nav.fixed.bottom-0,
+.fixed.bottom-0 nav,
+footer.fixed.bottom-0 {
+background: linear-gradient(180deg, rgba(255, 252, 249, 0.98) 0%, rgba(246, 233, 222, 0.99) 100%) !important;
+backdrop-filter: blur(16px);
+border-top: 1px solid rgba(198, 145, 104, 0.24) !important;
+box-shadow: var(--shadow-dock) !important;
+z-index: 50 !important;
+}
+nav [aria-current="page"],
+footer [aria-current="page"],
+.fixed.bottom-0 button[aria-pressed="true"],
+.fixed.bottom-0 button[class*="bg-[#"] {
+background: linear-gradient(135deg, #cf9d74 0%, #a5724c 100%) !important;
+color: #ffffff !important;
+border-radius: 18px !important;
+}
+main,
+#root > div {
+padding-bottom: 120px;
 }
