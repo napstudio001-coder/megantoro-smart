@@ -2092,18 +2092,31 @@ const cartTotal = useMemo(
   const checkoutWA = (e) => {
     e.preventDefault();
     if (!activeStore) return;
-    const prod = (activeStore.products || []).find((p) => p.id === orderForm.productId) ||
-      activeStore.products?.[0];
-    const total = Number(prod?.price || 0) * Number(orderForm.qty || 1);
+    if (cart.length === 0) {
+      return notify?.('Pilih minimal 1 produk ke keranjang dulu.');
+    }
+
+    const itemsText = cart
+      .map(
+        (item, idx) =>
+          `${idx + 1}. ${item.name} (${item.qty}x) = ${idr(Number(item.price || 0) * item.qty)}`
+      )
+      .join('\n');
+
     const msg = [
       `Halo *${activeStore.name}*, saya mau pesan:`,
-      `- Produk: ${prod?.name || 'Menu'} x${orderForm.qty} (${idr(total)})`,
+      itemsText,
+      `- Total: ${idr(cartTotal)}`,
       `- Nama: ${orderForm.customer}`,
       `- Alamat: ${orderForm.address}`,
-      `- Pembayaran: ${orderForm.payment} (${orderForm.delivery})`
+      `- Pembayaran: ${orderForm.payment}`,
+      `- Pengambilan: ${orderForm.delivery}`
     ].join('\n');
-    window.open(`https://wa.me/${waFmt(activeStore.wa)}?text=${encodeURIComponent(msg)}`, '_blank');
+
+    const phone = String(activeStore.wa || '').replace(/\D/g, '').replace(/^0/, '62');
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
   };
+// ... existing code ...
 
   const addReview = (e) => {
     e.preventDefault();
