@@ -350,40 +350,116 @@ export default function App() {
     } catch {}
     setShowSplash(false);
   };
+const SUPABASE_TABLES = [
+  'kas_ledger',
+  'mfood_products',
+  'esurat_requests',
+];
 
-  // Sinkronisasi opsional via Google Apps Script URL (jika dikonfigurasi di env)
-  const GAS_URL = import.meta.env?.VITE_GAS_URL || '';
+const syncFromSheets = async (silent = false) => {
+  setSyncState('syncing');
+  try {
+    const entries = await Promise.all(
+      SUPABASE_TABLES.map(async (table) => {
+        const { data, error } = await supabase
+          .from(table)
+          .select('id, payload, updated_at');
+        if (error) throw error;
+        return [table, data || []];
+      })
+    );
 
-  const syncFromSheets = async () => {
-    if (!GAS_URL) {
-      notify('Mode lokal/offline aktif (data tersimpan aman di perangkat).');
-      return;
+    const byTable = Object.fromEntries(entries);
+
+    const kasRows = (byTable.kas_ledger || []).map((r) => ({ id: r.id, ...r.payload }));
+    if (kasRows.length && typeof setKasList === 'function') {
+      setKasList(kasRows);
     }
-    setSyncState('syncing');
-    try {
-      const res = await fetch(`${GAS_URL}?action=getAll`);
-      const json = await res.json();
-      if (json?.ok && json?.data) {
-        const d = json.data;
-        if (Array.isArray(d.kk) && d.kk.length) setKkList(d.kk);
-        if (Array.isArray(d.surat)) setSuratList(d.surat);
-        if (d.jimpitanMap && Object.keys(d.jimpitanMap).length) setJimpitanMap(d.jimpitanMap);
-        if (Array.isArray(d.kas)) setKasList(d.kas);
-        if (Array.isArray(d.stores)) setStores(d.stores);
-        if (Array.isArray(d.aduan)) setAduanList(d.aduan);
-        if (Array.isArray(d.rondaSchedule) && d.rondaSchedule.length) setRonda(d.rondaSchedule);
-        if (Array.isArray(d.assets) && d.assets.length) setAssets(d.assets);
-        if (Array.isArray(d.pengurus) && d.pengurus.length) setPengurus(d.pengurus);
-        if (Array.isArray(d.announcements) && d.announcements.length) setAnnouncements(d.announcements);
-        setSyncState('synced');
-        notify('Data berhasil ditarik dari Google Sheets.');
-      } else {
-        setSyncState('error');
-        notify('Respons Google Sheets tidak sesuai.');
+
+    const storeRows = (byTable.mfood_products || []).map((r) => ({ id: r.id, ...r.payload }));
+    if (storeRows.length && typeof setStores === 'function') {
+      setStores(storeRows);
+    }
+
+    const suratRows = (byTable.esurat_requests || []).map((r) => ({ id: r.id, ...r.payload }));
+    if (suratRows.length && typeof setSuratRequests === 'function') {
+      setSuratRequests(suratRows);
+    }
+
+    setSyncState('synced');
+    if (!silent) notify('Data berhasil ditarik dari Supabase.');
+  } catch (err) {
+    console.error('Supabase sync error:', err);
+    setSyncState('error');
+    if (!silent) notify('Gagal sync ke Supabase; data lokal tetap aman.');
+  }
+};
+  useEffect(() => {
+  syncFromSheets(true);
+
+  const channel = supabase.channel('megantoro-realtime');
+  SUPABASE_TABLES.forEach((table) => {
+    channel.on(
+      'postgres_changes',
+      { event: '*', schema: 'public', table },
+      () => {
+        syncFromSheets(true);
       }
-    } catch {
-      setSyncState('error');
-      notify('Gagal terhubung ke Google Sheets.');
+    );
+  });
+
+  channel.subscribe();
+
+  return () => {
+    supabase.removeChannel(channel);
+  };
+}, []);
+const uploadToSheets = async () => {
+  if (!isAdmin) return notify('Khusus Admin RT.');
+  setSyncState('syncing');
+  try {
+    const payloadBundle = {
+      kk: typeof kk !== 'undefined' ? kk : [],
+      surat: typeof surat !== 'undefined' ? surat : [],
+      jimpitanMap: typeof jimpitanMap !== 'undefined' ? jimpitanMap : {},
+      kas: typeof kasList !== 'undefined' ? kasList : [],
+      stores: typeof stores !== 'undefined' ? stores : [],
+      aduan: typeof aduan !== 'undefined' ? aduan : [],
+      rondaSchedule: typeof rondaSchedule !== 'undefined' ? rondaSchedule : [],
+      assets: typeof assets !== 'undefined' ? assets : [],
+      pengurus: typeof pengurus !== 'undefined' ? pengurus : [],
+      announcements: typeof announcements !== 'undefined' ? announcements : [],
+    };
+
+    const rows = [
+      { id: 'kas_snapshot', payload: payloadBundle.kas, updated_at: new Date().toISOString() },
+    ];
+
+    const { error: kasErr } = await supabase
+      .from('kas_ledger')
+      .upsert(rows, { onConflict: 'id' });
+    if (kasErr) throw kasErr;
+
+    if (Array.isArray(payloadBundle.stores) && payloadBundle.stores.length > 0) {
+      const storeRows = payloadBundle.stores.map((item, idx) => ({
+        id: String(item?.id ?? `store-${idx + 1}`),
+        payload: item,
+        updated_at: new Date().toISOString(),
+      }));
+      const { error: storeErr } = await supabase
+        .from('mfood_products')
+        .upsert(storeRows, { onConflict: 'id' });
+      if (storeErr) throw storeErr;
+    }
+
+    setSyncState('synced');
+    notify('Data berhasil diupload ke Supabase.');
+  } catch (err) {
+    console.error('Upload Supabase error:', err);
+    setSyncState('error');
+    notify('Gagal upload ke Supabase; data lokal tetap aman.');
+  }
+};
     }
   };
 
