@@ -46,8 +46,12 @@ import {
 
 import { createClient } from '@supabase/supabase-js'
 
-const SUPABASE_URL = 'https://fwzxhesmrryaljcujhfe.supabase.co'
-const SUPABASE_ANON_KEY = 'sb_publishable_yOyjlFKNAFHMr8PaJ_7pVg_da04lL5N'
+const SUPABASE_URL =
+  import.meta.env.VITE_SUPABASE_URL ||
+  'https://fwzxhesmrryaljcujhfe.supabase.co';
+const SUPABASE_ANON_KEY =
+  import.meta.env.VITE_SUPABASE_ANON_KEY ||
+  'sb_publishable_y0yjlFKNAHMr8PaJ_7pVg_da04lL5N';
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const FEATURE_ICONS = {
