@@ -27,7 +27,11 @@ import {
   Printer,
   X,
   Volume2,
-  VolumeX
+  VolumeX,
+  BookOpen,
+  UtensilsCrossed,
+  MessageSquareWarning,
+  ShieldCheck,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -39,6 +43,20 @@ import {
   Tooltip,
   Legend
 } from 'recharts';
+const FEATURE_ICONS = {
+  kk: Users,
+  jimpitan: Wallet,
+  kas: BookOpen,
+  surat: FileText,
+  mfood: UtensilsCrossed,
+  ronda: Calendar,
+  aduan: MessageSquareWarning,
+  assets: Package,
+  gallery: Camera,
+  pengurus: UserCheck,
+  panic: AlertCircle,
+  privasi: ShieldCheck
+};
 
 // ============================================================================
 // KONFIGURASI & KONSTANTA APLIKASI
@@ -979,7 +997,14 @@ function DashboardView({
             type="button"
             onClick={() => setTab(t.id)}
             className="rounded-2xl bg-white border border-[#E6DDD5] p-3.5 text-left hover:border-[#0D9488] transition"
-          >
+          >  {(() => {
+    const Icon = FEATURE_ICONS[t.id] || t.icon;
+    return Icon ? (
+      <div className="w-10 h-10 rounded-2xl bg-[#E6F4F1] flex items-center justify-center text-[#0D9488] mb-1">
+        <Icon className="w-5 h-5" />
+      </div>
+    ) : null;
+  })()}
             <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#FAF6F2] text-[#0D9488] font-semibold">
               {t.badge}
             </span>
