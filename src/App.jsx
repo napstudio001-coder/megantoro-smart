@@ -321,7 +321,7 @@ export default function App() {
       }
     }
     const start = Date.now();
-    const duration = 10000;
+    const duration = 7000;
     const timer = setInterval(() => {
       const pct = Math.min(100, Math.round(((Date.now() - start) / duration) * 100));
       setSplashProgress(pct);
